@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AccredX.Views.AccreditationReplacementPage"
+             xmlns:dx="http://schemas.devexpress.com/maui"
+             BackgroundColor="{AppThemeBinding Light=#F5F6FA, Dark=#0F0F1B}"
+             Title="Accreditation Replacement">
+
+    <Grid RowDefinitions="Auto,Auto,*"
+          Padding="16"
+          RowSpacing="16">
+
+        <!-- SEARCH -->
+        <Frame
+            Grid.Row="1"
+            Padding="0"
+            CornerRadius="14"
+            HasShadow="False"
+            BorderColor="{AppThemeBinding Light=#E5E7EB, Dark=#2D2D42}"
+            BackgroundColor="{AppThemeBinding Light=White, Dark=#1C1C2E}">
+
+            <Grid
+                HeightRequest="46"
+                ColumnDefinitions="Auto,*"
+                VerticalOptions="Center"
+                Padding="12,0">
+
+                <Label
+                    Text="🔍"
+                    FontSize="16"
+                    VerticalOptions="Center"
+                    TextColor="{AppThemeBinding Light=#9CA3AF, Dark=#6B7280}"/>
+
+                <dx:TextEdit
+                    Grid.Column="1"
+                    PlaceholderText="Search Accreditation Code"
+                    Text="{Binding SearchText, Mode=TwoWay}"
+                    ClearIconVisibility="Always"
+                    BackgroundColor="Transparent"
+                    BorderThickness="0"
+                    BorderColor="Transparent"
+                    FocusedBorderColor="Transparent"
+                    FocusedBorderThickness="0"
+                    TextFontSize="14"
+                    VerticalOptions="Center"/>
+
+            </Grid>
+        </Frame>
+
+        <VerticalStackLayout
+            Grid.Row="2"
+            Spacing="14"
+            VerticalOptions="Center"
+            HorizontalOptions="Center"
+            IsVisible="{Binding IsEmptyStateVisible}">
+
+            <!-- Icon -->
+            <Frame
+                HeightRequest="72"
+                WidthRequest="72"
+                CornerRadius="36"
+                BackgroundColor="{AppThemeBinding Light=#EEF2FF, Dark=#1E2045}"
+                HasShadow="False"
+                HorizontalOptions="Center"
+                VerticalOptions="Center">
+
+                <Label
+                    Text="🪪"
+                    FontSize="32"
+                    HorizontalTextAlignment="Center"
+                    VerticalTextAlignment="Center"/>
+            </Frame>
+
+            <!-- Title -->
+            <Label
+                Text="No Accreditation Loaded"
+                FontSize="16"
+                FontAttributes="Bold"
+                TextColor="{AppThemeBinding Light=#111827, Dark=#F9FAFB}"
+                HorizontalTextAlignment="Center"/>
+
+            <!-- Subtitle -->
+            <Label
+                Text="Search using an accreditation code to view and replace accreditation details."
+                FontSize="13"
+                TextColor="{AppThemeBinding Light=#6B7280, Dark=#9CA3AF}"
+                HorizontalTextAlignment="Center"
+                HorizontalOptions="Center"
+                MaxLines="3"/>
+
+        </VerticalStackLayout>
+
+
+        <!-- ACCREDITATION LIST -->
+        <dx:DXCollectionView
+            Grid.Row="2"
+            ItemsSource="{Binding Accreditations}"
+            SelectionMode="Single"
+            ItemSpacing="12">
+
+            <dx:DXCollectionView.ItemTemplate>
+                <DataTemplate>
+
+                    <Grid Padding="0,6">
+                        <Frame
+                            CornerRadius="22"
+                            Padding="16"
+                            BackgroundColor="{AppThemeBinding Light=White, Dark=#1C1C2E}"
+                            BorderColor="{AppThemeBinding Light=#E5E7EB, Dark=#2D2D42}"
+                            HasShadow="False">
+
+                            <Grid
+                                ColumnDefinitions="Auto,*,Auto"
+                                RowDefinitions="Auto,Auto,Auto,Auto"
+                                ColumnSpacing="14"
+                                RowSpacing="4">
+
+                                <!-- BADGE / PHOTO -->
+                                <Frame
+                                    Grid.RowSpan="4"
+                                    HeightRequest="48"
+                                    WidthRequest="48"
+                                    CornerRadius="24"
+                                    Padding="0"
+                                    BackgroundColor="#ECFEFF"
+                                    HasShadow="False"
+                                    VerticalOptions="Center">
+
+                                    <Label
+                                        Text="{Binding AccreditationCode}"
+                                        FontSize="10"
+                                        FontAttributes="Bold"
+                                        HorizontalTextAlignment="Center"
+                                        VerticalTextAlignment="Center"
+                                        TextColor="#0891B2"/>
+                                </Frame>
+
+                                <!-- NAME -->
+                                <Label
+                                    Grid.Column="1"
+                                    Grid.Row="0"
+                                    Text="{Binding FullName}"
+                                    FontSize="16"
+                                    FontAttributes="Bold"
+                                    TextColor="{AppThemeBinding Light=#111827, Dark=#F9FAFB}"/>
+
+                                <!-- CATEGORY -->
+                                <Frame
+                                    Grid.Column="2"
+                                    Grid.Row="0"
+                                    Padding="10,4"
+                                    CornerRadius="14"
+                                    BackgroundColor="{AppThemeBinding Light=#EEF2FF, Dark=#1E2045}"
+                                    HasShadow="False">
+
+                                    <Label
+                                        Text="{Binding CategoryName}"
+                                        FontSize="11"
+                                        FontAttributes="Bold"
+                                        TextColor="{AppThemeBinding Light=#0D19BE, Dark=#818CF8}"/>
+                                </Frame>
+
+                                <!-- POPULAR NAME -->
+                                <Label
+                                    Grid.Column="1"
+                                    Grid.Row="1"
+                                    Text="{Binding PopularName, StringFormat='Popular: {0}'}"
+                                    FontSize="13"
+                                    TextColor="{AppThemeBinding Light=#0D19BE, Dark=#818CF8}"/>
+
+                                <!-- PHONE -->
+                                <Label
+                                    Grid.Column="1"
+                                    Grid.Row="2"
+                                    Text="{Binding PhoneNo, StringFormat='📞 {0}'}"
+                                    FontSize="12"
+                                    TextColor="{AppThemeBinding Light=#374151, Dark=#D1D5DB}"/>
+
+                                <!-- EMAIL / ORG -->
+                                <Label
+                                    Grid.Column="1"
+                                    Grid.Row="3"
+                                    Text="{Binding Organisation}"
+                                    FontSize="12"
+                                    TextColor="{AppThemeBinding Light=#6B7280, Dark=#9CA3AF}"/>
+
+                            </Grid>
+                        </Frame>
+                    </Grid>
+
+                </DataTemplate>
+            </dx:DXCollectionView.ItemTemplate>
+        </dx:DXCollectionView>
+
+    </Grid>
+</ContentPage>

@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:dx="http://schemas.devexpress.com/maui"
+             x:Class="AccredX.Views.UserListPage"
+             Title="Applications"
+             BackgroundColor="{AppThemeBinding Light=#F5F6FA, Dark=#0F0F1B}">
+
+
+       <Grid RowDefinitions="Auto,Auto,*"
+             Padding="16"
+             RowSpacing="16">
+
+
+              <!-- HEADER -->
+              <!-- <VerticalStackLayout Spacing="4">
+                     <Label
+                            Text="Pending Users"
+                            FontSize="22"
+                            FontAttributes="Bold"
+                            TextColor="#111827"/>
+
+                     <Label
+                            Text="Users awaiting approval"
+                            FontSize="13"
+                            TextColor="#6B7280"/>
+              </VerticalStackLayout> -->
+
+              <!-- SEARCH -->
+              <Frame
+                     Grid.Row="1"
+                     Padding="0"
+                     CornerRadius="14"
+                     HasShadow="False"
+                     BorderColor="{AppThemeBinding Light=#E5E7EB, Dark=#2D2D42}"
+                     BackgroundColor="{AppThemeBinding Light=White, Dark=#1C1C2E}"
+                     Margin="0,0,0,12">
+
+                     <Grid
+                            HeightRequest="46"
+                            ColumnDefinitions="Auto,*"
+                            VerticalOptions="Center"
+                            Padding="12,0">
+
+                            <!-- Search Icon -->
+                            <Label
+                                   Text="🔍"
+                                   FontSize="16"
+                                   VerticalOptions="Center"
+                                   TextColor="#9CA3AF"/>
+
+                            <dx:TextEdit
+                                   Grid.Column="1"
+                                   PlaceholderText="Search users"
+                                   ClearIconVisibility="Always"
+                                   Text="{Binding SearchText, Mode=TwoWay}"
+                                   BackgroundColor="Transparent"
+                                   BorderThickness="0"
+                                   BorderColor="Transparent"
+                                   FocusedBorderColor="Transparent"
+                                   FocusedBorderThickness="0"
+                                   TextFontSize="14"
+                                   VerticalOptions="Center"/>
+
+                     </Grid>
+              </Frame>
+
+
+
+              <!-- USER LIST -->
+              <dx:DXCollectionView
+                     x:Name="UserCollectionView"
+                     Grid.Row="2"
+                     ItemsSource="{Binding Users}"
+                     SelectionMode="Single"
+                     SelectionChanged="UserCollectionView_SelectionChanged"
+                     ItemSpacing="12">
+
+                     <!-- <dx:DXCollectionView.ItemContainerStyle>
+        <Style TargetType="dx:DXCollectionViewItem">
+            <Setter Property="HorizontalOptions" Value="Fill" />
+        </Style>
+    </dx:DXCollectionView.ItemContainerStyle> -->
+
+                     <dx:DXCollectionView.ItemTemplate>
+                            <DataTemplate>
+
+                                   <Grid Padding="0,6">
+
+
+                                          <Frame
+                                                 CornerRadius="22"
+                                                 Padding="16"
+                                                 BackgroundColor="{AppThemeBinding Light=White, Dark=#1C1C2E}"
+                                                 BorderColor="{AppThemeBinding Light=#E5E7EB, Dark=#2D2D42}"
+                                                 HasShadow="False">
+
+                                                 <Grid
+                                                        ColumnDefinitions="Auto,*,Auto"
+                                                        RowDefinitions="Auto,Auto,Auto"
+                                                        ColumnSpacing="14"
+                                                        RowSpacing="4">
+
+                                                        <!-- AVATAR -->
+                                                        <Frame
+                                                               Grid.RowSpan="3"
+                                                               HeightRequest="48"
+                                                               WidthRequest="48"
+                                                               CornerRadius="24"
+                                                               Padding="0"
+                                                               BackgroundColor="{AppThemeBinding Light=#E0E7FF, Dark=#1E2045}"
+                                                               HasShadow="False"
+                                                               IsClippedToBounds="True"
+                                                               VerticalOptions="Center">
+
+                                                               <Image Source="{Binding Photo}"
+                                                                      Aspect="AspectFill"/>
+                                                        </Frame>
+
+                                                        <!-- NAME -->
+                                                        <Label
+                                                               Grid.Column="1"
+                                                               Grid.Row="0"
+                                                               Text="{Binding FullName}"
+                                                               FontSize="16"
+                                                               FontAttributes="Bold"
+                                                               TextColor="{AppThemeBinding Light=#111827, Dark=#F9FAFB}"/>
+
+                                                        <!-- STATUS -->
+                                                        <Frame
+                                                               Grid.Column="2"
+                                                               Grid.Row="0"
+                                                               Padding="12,4"
+                                                               CornerRadius="14"
+                                                               BackgroundColor="{Binding StatusBackgroundColor}"
+                                                               HasShadow="False"
+                                                               VerticalOptions="Center">
+
+                                                               <Label
+                                                                      Text="{Binding Status}"
+                                                                      FontSize="12"
+                                                                      FontAttributes="Bold"
+                                                                      TextColor="{Binding StatusTextColor}"/>
+                                                        </Frame>
+
+                                                        <!-- DESIGNATION -->
+                                                        <Label
+                                                               Grid.Column="1"
+                                                               Grid.Row="1"
+                                                               Text="{Binding Designation}"
+                                                               FontSize="13"
+                                                               TextColor="{AppThemeBinding Light=#0D19BE, Dark=#818CF8}"/>
+
+                                                        <!-- ORGANISATION -->
+                                                        <Label
+                                                               Grid.Column="1"
+                                                               Grid.Row="2"
+                                                               Text="{Binding Organisation}"
+                                                               FontSize="12"
+                                                               TextColor="{AppThemeBinding Light=#6B7280, Dark=#9CA3AF}"/>
+                                                 </Grid>
+                                          </Frame>
+                                   </Grid>
+                            </DataTemplate>
+                     </dx:DXCollectionView.ItemTemplate>
+
+              </dx:DXCollectionView>
+
+       </Grid>
+</ContentPage>

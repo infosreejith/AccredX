@@ -1,0 +1,444 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:dx="http://schemas.devexpress.com/maui"
+             x:Class="AccredX.Views.AccountPage"
+             Title="Account"
+             BackgroundColor="{AppThemeBinding Light=#F5F6FA, Dark=#0F0F1B}">
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="16">
+
+            <!-- ── USER CARD ──────────────────────────── -->
+            <Frame CornerRadius="20"
+                   Padding="18"
+                   HasShadow="False"
+                   BackgroundColor="{AppThemeBinding Light=White, Dark=#1C1C2E}"
+                   BorderColor="{AppThemeBinding Light=#E5E7EB, Dark=#2D2D42}">
+
+                <HorizontalStackLayout Spacing="14">
+
+                    <Frame HeightRequest="58"
+                           WidthRequest="58"
+                           CornerRadius="29"
+                           BackgroundColor="{AppThemeBinding Light=#EEF2FF, Dark=#1E2045}"
+                           HasShadow="False"
+                           Padding="0">
+                        <Label Text="👤"
+                               FontSize="26"
+                               HorizontalTextAlignment="Center"
+                               VerticalTextAlignment="Center"/>
+                    </Frame>
+
+                    <VerticalStackLayout Spacing="4"
+                                         VerticalOptions="Center">
+                        <Label Text="John Smith"
+                               FontSize="17"
+                               FontAttributes="Bold"
+                               TextColor="{AppThemeBinding Light=#111827, Dark=#F9FAFB}"/>
+                        <Label Text="Administrator"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               TextColor="{AppThemeBinding Light=#0D19BE, Dark=#A5B4FC}"/>
+                    </VerticalStackLayout>
+
+                </HorizontalStackLayout>
+            </Frame>
+
+
+            <!-- ── SETTINGS CARD ─────────────────────── -->
+            <Frame CornerRadius="20"
+                   Padding="0"
+                   HasShadow="False"
+                   BackgroundColor="{AppThemeBinding Light=White, Dark=#1C1C2E}"
+                   BorderColor="{AppThemeBinding Light=#E5E7EB, Dark=#2D2D42}">
+
+                <VerticalStackLayout>
+
+                    <Label Text="Settings"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           CharacterSpacing="0.4"
+                           TextColor="{AppThemeBinding Light=#0D19BE, Dark=#A5B4FC}"
+                           Margin="18,16,18,8"/>
+
+                    <!-- Change Password -->
+                    <Grid Padding="18,14"
+                          ColumnDefinitions="Auto,*,Auto"
+                          ColumnSpacing="14">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnChangePasswordTapped"/>
+                        </Grid.GestureRecognizers>
+
+                        <Frame WidthRequest="42"
+                               HeightRequest="42"
+                               CornerRadius="13"
+                               BackgroundColor="{AppThemeBinding Light=#EEF2FF, Dark=#1E2045}"
+                               HasShadow="False"
+                               Padding="0"
+                               VerticalOptions="Center">
+                            <Label Text="🔐"
+                                   FontSize="18"
+                                   HorizontalTextAlignment="Center"
+                                   VerticalTextAlignment="Center"/>
+                        </Frame>
+
+                        <VerticalStackLayout Grid.Column="1"
+                                             Spacing="2"
+                                             VerticalOptions="Center">
+                            <Label Text="Change Password"
+                                   FontSize="15"
+                                   FontAttributes="Bold"
+                                   TextColor="{AppThemeBinding Light=#111827, Dark=#F9FAFB}"/>
+                            <Label Text="Update your login password"
+                                   FontSize="12"
+                                   TextColor="{AppThemeBinding Light=#6B7280, Dark=#9CA3AF}"/>
+                        </VerticalStackLayout>
+
+                        <Label Grid.Column="2"
+                               Text="›"
+                               FontSize="24"
+                               TextColor="{AppThemeBinding Light=#9CA3AF, Dark=#6B7280}"
+                               VerticalOptions="Center"/>
+                    </Grid>
+
+                    <BoxView HeightRequest="1" Color="{AppThemeBinding Light=#F1F5F9, Dark=#2D2D42}" Margin="18,0"/>
+
+                    <!-- Biometric Login -->
+                    <Grid Padding="18,14"
+                          ColumnDefinitions="Auto,*,Auto"
+                          ColumnSpacing="14">
+
+                        <Frame WidthRequest="42"
+                               HeightRequest="42"
+                               CornerRadius="13"
+                               BackgroundColor="{AppThemeBinding Light=#F0FDF4, Dark=#052e16}"
+                               HasShadow="False"
+                               Padding="0"
+                               VerticalOptions="Center">
+                            <Label Text="⬡"
+                                   FontSize="22"
+                                   FontAttributes="Bold"
+                                   TextColor="{AppThemeBinding Light=#16A34A, Dark=#4ADE80}"
+                                   HorizontalTextAlignment="Center"
+                                   VerticalTextAlignment="Center"/>
+                        </Frame>
+
+                        <VerticalStackLayout Grid.Column="1"
+                                             Spacing="2"
+                                             VerticalOptions="Center">
+                            <Label x:Name="BiometricRowLabel"
+                                   Text="Biometric Login"
+                                   FontSize="15"
+                                   FontAttributes="Bold"
+                                   TextColor="{AppThemeBinding Light=#111827, Dark=#F9FAFB}"/>
+                            <Label x:Name="BiometricRowSubLabel"
+                                   Text="Face ID / Fingerprint"
+                                   FontSize="12"
+                                   TextColor="{AppThemeBinding Light=#6B7280, Dark=#9CA3AF}"/>
+                        </VerticalStackLayout>
+
+                        <Switch x:Name="BiometricSwitch"
+                                Grid.Column="2"
+                                IsToggled="False"
+                                OnColor="#16A34A"
+                                Toggled="OnBiometricToggled"/>
+                    </Grid>
+
+                    <BoxView HeightRequest="1" Color="{AppThemeBinding Light=#F1F5F9, Dark=#2D2D42}" Margin="18,0"/>
+
+                    <!-- Privacy Policy -->
+                    <Grid Padding="18,14"
+                          ColumnDefinitions="Auto,*,Auto"
+                          ColumnSpacing="14">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnPrivacyTapped"/>
+                        </Grid.GestureRecognizers>
+
+                        <Frame WidthRequest="42"
+                               HeightRequest="42"
+                               CornerRadius="13"
+                               BackgroundColor="{AppThemeBinding Light=#EEF2FF, Dark=#1E2045}"
+                               HasShadow="False"
+                               Padding="0"
+                               VerticalOptions="Center">
+                            <Label Text="📄"
+                                   FontSize="18"
+                                   HorizontalTextAlignment="Center"
+                                   VerticalTextAlignment="Center"/>
+                        </Frame>
+
+                        <VerticalStackLayout Grid.Column="1"
+                                             Spacing="2"
+                                             VerticalOptions="Center">
+                            <Label Text="Privacy Policy"
+                                   FontSize="15"
+                                   FontAttributes="Bold"
+                                   TextColor="{AppThemeBinding Light=#111827, Dark=#F9FAFB}"/>
+                            <Label Text="Read how we handle your data"
+                                   FontSize="12"
+                                   TextColor="{AppThemeBinding Light=#6B7280, Dark=#9CA3AF}"/>
+                        </VerticalStackLayout>
+
+                        <Label Grid.Column="2"
+                               Text="›"
+                               FontSize="24"
+                               TextColor="{AppThemeBinding Light=#9CA3AF, Dark=#6B7280}"
+                               VerticalOptions="Center"/>
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Frame>
+
+
+            <!-- ── APPEARANCE CARD ───────────────────── -->
+            <Frame CornerRadius="20"
+                   Padding="0"
+                   HasShadow="False"
+                   BackgroundColor="{AppThemeBinding Light=White, Dark=#1C1C2E}"
+                   BorderColor="{AppThemeBinding Light=#E5E7EB, Dark=#2D2D42}">
+
+                <VerticalStackLayout>
+
+                    <Label Text="Appearance"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           CharacterSpacing="0.4"
+                           TextColor="{AppThemeBinding Light=#0D19BE, Dark=#A5B4FC}"
+                           Margin="18,16,18,8"/>
+
+                    <!-- Light -->
+                    <Grid Padding="18,14"
+                          ColumnDefinitions="Auto,*,Auto"
+                          ColumnSpacing="14">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnLightThemeTapped"/>
+                        </Grid.GestureRecognizers>
+
+                        <Frame WidthRequest="42" HeightRequest="42"
+                               CornerRadius="13" BackgroundColor="{AppThemeBinding Light=#FFF9ED, Dark=#2A1A06}"
+                               HasShadow="False" Padding="0" VerticalOptions="Center">
+                            <Label Text="🌞" FontSize="18"
+                                   HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                        </Frame>
+
+                        <Label Grid.Column="1"
+                               Text="Light"
+                               FontSize="15"
+                               TextColor="{AppThemeBinding Light=#111827, Dark=#F9FAFB}"
+                               VerticalOptions="Center"/>
+
+                        <RadioButton x:Name="LightRadio"
+                                     Grid.Column="2"
+                                     GroupName="Theme"
+                                     IsChecked="True"
+                                     CheckedChanged="OnLightRadioCheckedChanged"/>
+                    </Grid>
+
+                    <BoxView HeightRequest="1" Color="{AppThemeBinding Light=#F1F5F9, Dark=#2D2D42}" Margin="18,0"/>
+
+                    <!-- Dark -->
+                    <Grid Padding="18,14"
+                          ColumnDefinitions="Auto,*,Auto"
+                          ColumnSpacing="14">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnDarkThemeTapped"/>
+                        </Grid.GestureRecognizers>
+
+                        <Frame WidthRequest="42" HeightRequest="42"
+                               CornerRadius="13" BackgroundColor="{AppThemeBinding Light=#E0E7FF, Dark=#1E1E40}"
+                               HasShadow="False" Padding="0" VerticalOptions="Center">
+                            <Label Text="🌙" FontSize="18"
+                                   HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                        </Frame>
+
+                        <Label Grid.Column="1"
+                               Text="Dark"
+                               FontSize="15"
+                               TextColor="{AppThemeBinding Light=#111827, Dark=#F9FAFB}"
+                               VerticalOptions="Center"/>
+
+                        <RadioButton x:Name="DarkRadio"
+                                     Grid.Column="2"
+                                     GroupName="Theme"
+                                     CheckedChanged="OnDarkRadioCheckedChanged"/>
+                    </Grid>
+
+                    <BoxView HeightRequest="1" Color="{AppThemeBinding Light=#F1F5F9, Dark=#2D2D42}" Margin="18,0"/>
+
+                    <!-- System -->
+                    <Grid Padding="18,14"
+                          ColumnDefinitions="Auto,*,Auto"
+                          ColumnSpacing="14">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnSystemThemeTapped"/>
+                        </Grid.GestureRecognizers>
+
+                        <Frame WidthRequest="42" HeightRequest="42"
+                               CornerRadius="13" BackgroundColor="{AppThemeBinding Light=#F3F4F6, Dark=#2A2A3A}"
+                               HasShadow="False" Padding="0" VerticalOptions="Center">
+                            <Label Text="⚙️" FontSize="18"
+                                   HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                        </Frame>
+
+                        <Label Grid.Column="1"
+                               Text="System default"
+                               FontSize="15"
+                               TextColor="{AppThemeBinding Light=#111827, Dark=#F9FAFB}"
+                               VerticalOptions="Center"/>
+
+                        <RadioButton x:Name="SystemRadio"
+                                     Grid.Column="2"
+                                     GroupName="Theme"
+                                     CheckedChanged="OnSystemRadioCheckedChanged"/>
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Frame>
+
+
+            <!-- ── NOTIFICATIONS CARD ────────────────── -->
+            <Frame CornerRadius="20"
+                   Padding="0"
+                   HasShadow="False"
+                   BackgroundColor="{AppThemeBinding Light=White, Dark=#1C1C2E}"
+                   BorderColor="{AppThemeBinding Light=#E5E7EB, Dark=#2D2D42}">
+
+                <VerticalStackLayout>
+
+                    <Label Text="Notifications"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           CharacterSpacing="0.4"
+                           TextColor="{AppThemeBinding Light=#0D19BE, Dark=#A5B4FC}"
+                           Margin="18,16,18,8"/>
+
+                    <!-- Push Notifications -->
+                    <Grid Padding="18,14"
+                          ColumnDefinitions="Auto,*,Auto"
+                          ColumnSpacing="14">
+
+                        <Frame WidthRequest="42" HeightRequest="42"
+                               CornerRadius="13" BackgroundColor="{AppThemeBinding Light=#EEF2FF, Dark=#1E2045}"
+                               HasShadow="False" Padding="0" VerticalOptions="Center">
+                            <Label Text="🔔" FontSize="18"
+                                   HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                        </Frame>
+
+                        <Label Grid.Column="1"
+                               Text="Push notifications"
+                               FontSize="15"
+                               TextColor="{AppThemeBinding Light=#111827, Dark=#F9FAFB}"
+                               VerticalOptions="Center"/>
+
+                        <Switch Grid.Column="2"
+                                IsToggled="True"
+                                OnColor="#0D19BE"/>
+                    </Grid>
+
+                    <BoxView HeightRequest="1" Color="{AppThemeBinding Light=#F1F5F9, Dark=#2D2D42}" Margin="18,0"/>
+
+                    <!-- Email Notifications -->
+                    <Grid Padding="18,14"
+                          ColumnDefinitions="Auto,*,Auto"
+                          ColumnSpacing="14">
+
+                        <Frame WidthRequest="42" HeightRequest="42"
+                               CornerRadius="13" BackgroundColor="{AppThemeBinding Light=#EEF2FF, Dark=#1E2045}"
+                               HasShadow="False" Padding="0" VerticalOptions="Center">
+                            <Label Text="📧" FontSize="18"
+                                   HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                        </Frame>
+
+                        <Label Grid.Column="1"
+                               Text="Email notifications"
+                               FontSize="15"
+                               TextColor="{AppThemeBinding Light=#111827, Dark=#F9FAFB}"
+                               VerticalOptions="Center"/>
+
+                        <Switch Grid.Column="2"
+                                OnColor="#0D19BE"/>
+                    </Grid>
+
+                    <BoxView HeightRequest="1" Color="{AppThemeBinding Light=#F1F5F9, Dark=#2D2D42}" Margin="18,0"/>
+
+                    <!-- Approval Alerts -->
+                    <Grid Padding="18,14"
+                          ColumnDefinitions="Auto,*,Auto"
+                          ColumnSpacing="14">
+
+                        <Frame WidthRequest="42" HeightRequest="42"
+                               CornerRadius="13" BackgroundColor="{AppThemeBinding Light=#EEF2FF, Dark=#1E2045}"
+                               HasShadow="False" Padding="0" VerticalOptions="Center">
+                            <Label Text="✅" FontSize="18"
+                                   HorizontalTextAlignment="Center" VerticalTextAlignment="Center"/>
+                        </Frame>
+
+                        <Label Grid.Column="1"
+                               Text="Approval alerts"
+                               FontSize="15"
+                               TextColor="{AppThemeBinding Light=#111827, Dark=#F9FAFB}"
+                               VerticalOptions="Center"/>
+
+                        <Switch Grid.Column="2"
+                                IsToggled="True"
+                                OnColor="#0D19BE"/>
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Frame>
+
+
+            <!-- ── LOGOUT CARD ───────────────────────── -->
+            <Frame CornerRadius="20"
+                   Padding="18"
+                   HasShadow="False"
+                   BackgroundColor="{AppThemeBinding Light=#FFF1F2, Dark=#2A0A0F}"
+                   BorderColor="{AppThemeBinding Light=#FECDD3, Dark=#5A1020}">
+
+                <Grid ColumnDefinitions="Auto,*,Auto"
+                      ColumnSpacing="14">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnLogoutTapped"/>
+                    </Grid.GestureRecognizers>
+
+                    <Frame HeightRequest="46"
+                           WidthRequest="46"
+                           CornerRadius="14"
+                           BackgroundColor="#FEE2E2"
+                           HasShadow="False"
+                           Padding="0"
+                           VerticalOptions="Center">
+                        <Label Text="⏻"
+                               FontSize="22"
+                               FontAttributes="Bold"
+                               TextColor="#DC2626"
+                               HorizontalTextAlignment="Center"
+                               VerticalTextAlignment="Center"/>
+                    </Frame>
+
+                    <VerticalStackLayout Grid.Column="1"
+                                         Spacing="2"
+                                         VerticalOptions="Center">
+                        <Label Text="Logout"
+                               FontSize="15"
+                               FontAttributes="Bold"
+                               TextColor="#DC2626"/>
+                        <Label Text="Sign out from this account"
+                               FontSize="12"
+                               TextColor="#991B1B"/>
+                    </VerticalStackLayout>
+
+                    <Label Grid.Column="2"
+                           Text="›"
+                           FontSize="24"
+                           TextColor="#DC2626"
+                           VerticalOptions="Center"/>
+                </Grid>
+            </Frame>
+
+            <BoxView HeightRequest="8" Color="Transparent"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

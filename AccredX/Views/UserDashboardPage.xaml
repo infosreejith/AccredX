@@ -1,0 +1,432 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AccredX.Views.UserDashboardPage"
+             xmlns:viewModels="clr-namespace:AccredX.ViewModels;assembly=AccredX"
+             xmlns:dx="http://schemas.devexpress.com/maui"
+             x:DataType="viewModels:DashboardViewModel"
+             BackgroundColor="{AppThemeBinding Light=#EEF2FF, Dark=#0D0D1A}"
+             Title="My Dashboard">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16,16,16,32" Spacing="20">
+
+            <!-- ============================================ -->
+            <!-- HEADER BANNER                               -->
+            <!-- ============================================ -->
+            <Border BackgroundColor="#1E3A8A"
+                    StrokeThickness="0"
+                    Padding="20,18">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="22"/>
+                </Border.StrokeShape>
+
+                <Grid ColumnDefinitions="*,Auto">
+
+                    <VerticalStackLayout Grid.Column="0" Spacing="3" VerticalOptions="Center">
+                        <Label Text="ACADEMIC YEAR"
+                               FontSize="10"
+                               FontAttributes="Bold"
+                               CharacterSpacing="1.5"
+                               TextColor="#93C5FD"/>
+                        <Label Text="2026 – 2027"
+                               FontSize="26"
+                               FontAttributes="Bold"
+                               TextColor="White"/>
+                        <Label Text="Accreditation Pass Dashboard"
+                               FontSize="12"
+                               TextColor="#BFDBFE"/>
+                    </VerticalStackLayout>
+
+                    <!-- Accent icon box -->
+                    <Border Grid.Column="1"
+                            BackgroundColor="#2563EB"
+                            StrokeThickness="0"
+                            WidthRequest="52"
+                            HeightRequest="52"
+                            VerticalOptions="Center"
+                            HorizontalOptions="End">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="16"/>
+                        </Border.StrokeShape>
+                        <Image Source="features_alt_13794412.png"
+                               WidthRequest="26"
+                               HeightRequest="26"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"
+                               Opacity="0.9"/>
+                    </Border>
+
+                </Grid>
+            </Border>
+
+            <!-- ============================================ -->
+            <!-- SECTION LABEL – Pass Summary               -->
+            <!-- ============================================ -->
+            <Label Text="Pass Summary"
+                   FontSize="14"
+                   FontAttributes="Bold"
+                   CharacterSpacing="0.4"
+                   TextColor="{AppThemeBinding Light=#0D19BE, Dark=#A5B4FC}"
+                   Margin="4,0,0,0"/>
+
+            <!-- ============================================ -->
+            <!-- STAT TILES  2 × 2                          -->
+            <!-- ============================================ -->
+            <Grid ColumnSpacing="12"
+                  RowSpacing="12"
+                  RowDefinitions="Auto,Auto"
+                  ColumnDefinitions="*,*">
+
+                <!-- ── Tile 1 · Pending ─────────────────── -->
+                <dx:DXButton
+                    Grid.Row="0" Grid.Column="0"
+                    BackgroundColor="#1E40AF"
+                    CornerRadius="20"
+                    HeightRequest="120"
+                    Padding="16,14"
+                    HorizontalOptions="Fill"
+                    HorizontalContentAlignment="Fill"
+                    VerticalContentAlignment="Fill"
+                    Clicked="DXButton_Clicked">
+
+                    <VerticalStackLayout HorizontalOptions="Fill" Spacing="0">
+
+                        <!-- Icon chip -->
+                        <Border BackgroundColor="#3B82F6"
+                                StrokeThickness="0"
+                                WidthRequest="36"
+                                HeightRequest="36"
+                                HorizontalOptions="Start">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="11"/>
+                            </Border.StrokeShape>
+                            <Image Source="folder_times_7653214.png"
+                                   WidthRequest="18" HeightRequest="18"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+                        </Border>
+
+                        <!-- Spacer -->
+                        <BoxView HeightRequest="10" Color="Transparent"/>
+
+                        <!-- Value -->
+                        <Label Text="1,249"
+                               FontSize="28"
+                               FontAttributes="Bold"
+                               TextColor="White"
+                               LineBreakMode="NoWrap"/>
+
+                        <!-- Status label -->
+                        <Label Text="Pending"
+                               FontSize="11"
+                               TextColor="#BFDBFE"
+                               Margin="0,2,0,0"/>
+
+                    </VerticalStackLayout>
+                </dx:DXButton>
+
+                <!-- ── Tile 2 · Printed ─────────────────── -->
+                <dx:DXButton
+                    Grid.Row="0" Grid.Column="1"
+                    BackgroundColor="#064E3B"
+                    CornerRadius="20"
+                    HeightRequest="120"
+                    Padding="16,14"
+                    HorizontalOptions="Fill"
+                    HorizontalContentAlignment="Fill"
+                    VerticalContentAlignment="Fill"
+                    Clicked="DXButton_Clicked">
+
+                    <VerticalStackLayout HorizontalOptions="Fill" Spacing="0">
+
+                        <Border BackgroundColor="#10B981"
+                                StrokeThickness="0"
+                                WidthRequest="36"
+                                HeightRequest="36"
+                                HorizontalOptions="Start">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="11"/>
+                            </Border.StrokeShape>
+                            <Image Source="folder_check_17819074.png"
+                                   WidthRequest="18" HeightRequest="18"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+                        </Border>
+
+                        <BoxView HeightRequest="10" Color="Transparent"/>
+
+                        <Label Text="312"
+                               FontSize="28"
+                               FontAttributes="Bold"
+                               TextColor="White"
+                               LineBreakMode="NoWrap"/>
+
+                        <Label Text="Printed"
+                               FontSize="11"
+                               TextColor="#A7F3D0"
+                               Margin="0,2,0,0"/>
+
+                    </VerticalStackLayout>
+                </dx:DXButton>
+
+                <!-- ── Tile 3 · Re Apply ─────────────────── -->
+                <dx:DXButton
+                    Grid.Row="1" Grid.Column="0"
+                    BackgroundColor="#78350F"
+                    CornerRadius="20"
+                    HeightRequest="120"
+                    Padding="16,14"
+                    HorizontalOptions="Fill"
+                    HorizontalContentAlignment="Fill"
+                    VerticalContentAlignment="Fill"
+                    Clicked="DXButton_Clicked">
+
+                    <VerticalStackLayout HorizontalOptions="Fill" Spacing="0">
+
+                        <Border BackgroundColor="#F59E0B"
+                                StrokeThickness="0"
+                                WidthRequest="36"
+                                HeightRequest="36"
+                                HorizontalOptions="Start">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="11"/>
+                            </Border.StrokeShape>
+                            <Image Source="move_folder_9291696.png"
+                                   WidthRequest="18" HeightRequest="18"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+                        </Border>
+
+                        <BoxView HeightRequest="10" Color="Transparent"/>
+
+                        <Label Text="45"
+                               FontSize="28"
+                               FontAttributes="Bold"
+                               TextColor="White"
+                               LineBreakMode="NoWrap"/>
+
+                        <Label Text="Re Apply"
+                               FontSize="11"
+                               TextColor="#FDE68A"
+                               Margin="0,2,0,0"/>
+
+                    </VerticalStackLayout>
+                </dx:DXButton>
+
+                <!-- ── Tile 4 · Rejected ─────────────────── -->
+                <dx:DXButton
+                    Grid.Row="1" Grid.Column="1"
+                    BackgroundColor="#7F1D1D"
+                    CornerRadius="20"
+                    HeightRequest="120"
+                    Padding="16,14"
+                    HorizontalOptions="Fill"
+                    HorizontalContentAlignment="Fill"
+                    VerticalContentAlignment="Fill"
+                    Clicked="DXButton_Clicked">
+
+                    <VerticalStackLayout HorizontalOptions="Fill" Spacing="0">
+
+                        <Border BackgroundColor="#EF4444"
+                                StrokeThickness="0"
+                                WidthRequest="36"
+                                HeightRequest="36"
+                                HorizontalOptions="Start">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="11"/>
+                            </Border.StrokeShape>
+                            <Image Source="folder_xmark_9795376.png"
+                                   WidthRequest="18" HeightRequest="18"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+                        </Border>
+
+                        <BoxView HeightRequest="10" Color="Transparent"/>
+
+                        <Label Text="12"
+                               FontSize="28"
+                               FontAttributes="Bold"
+                               TextColor="White"
+                               LineBreakMode="NoWrap"/>
+
+                        <Label Text="Rejected"
+                               FontSize="11"
+                               TextColor="#FECACA"
+                               Margin="0,2,0,0"/>
+
+                    </VerticalStackLayout>
+                </dx:DXButton>
+
+            </Grid>
+
+
+            <!-- ============================================ -->
+            <!-- SECTION LABEL – Quick Actions              -->
+            <!-- ============================================ -->
+            <Label Text="Quick Actions"
+                   FontSize="14"
+                   FontAttributes="Bold"
+                   CharacterSpacing="0.4"
+                   TextColor="{AppThemeBinding Light=#0D19BE, Dark=#A5B4FC}"
+                   Margin="4,4,0,0"/>
+
+            <!-- ============================================ -->
+            <!-- QUICK ACTIONS CARD                         -->
+            <!-- ============================================ -->
+            <Border BackgroundColor="{AppThemeBinding Light=White, Dark=#1C1C2E}"
+                    StrokeThickness="1"
+                    Stroke="{AppThemeBinding Light=#E2E8F0, Dark=#2D2D42}"
+                    Padding="0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="20"/>
+                </Border.StrokeShape>
+                <Border.Shadow>
+                    <Shadow Brush="#94A3B8"
+                            Radius="16"
+                            Offset="0,4"
+                            Opacity="0.12"/>
+                </Border.Shadow>
+
+                <VerticalStackLayout>
+
+                    <!-- ── Apply Pass ─────────────────────── -->
+                    <Grid Padding="18,16"
+                          ColumnDefinitions="Auto,*,Auto"
+                          ColumnSpacing="14">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ApplyPassCommand}"/>
+                        </Grid.GestureRecognizers>
+
+                        <Border WidthRequest="46"
+                                HeightRequest="46"
+                                BackgroundColor="{AppThemeBinding Light=#EEF2FF, Dark=#4338CA}"
+                                StrokeThickness="0"
+                                VerticalOptions="Center">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="14"/>
+                            </Border.StrokeShape>
+                            <Image Source="features_alt_13794412.png"
+                                   WidthRequest="22" HeightRequest="22"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+                        </Border>
+
+                        <VerticalStackLayout Grid.Column="1"
+                                             Spacing="2"
+                                             VerticalOptions="Center">
+                            <Label Text="Apply Pass"
+                                   FontSize="15"
+                                   FontAttributes="Bold"
+                                   TextColor="{AppThemeBinding Light=#111827, Dark=#F9FAFB}"/>
+                            <Label Text="Create a new accreditation pass"
+                                   FontSize="12"
+                                   TextColor="{AppThemeBinding Light=#6B7280, Dark=#9CA3AF}"/>
+                        </VerticalStackLayout>
+
+                        <Label Grid.Column="2"
+                               Text="›"
+                               FontSize="24"
+                               TextColor="{AppThemeBinding Light=#9CA3AF, Dark=#6B7280}"
+                               VerticalOptions="Center"/>
+                    </Grid>
+
+                    <!-- Divider -->
+                    <BoxView HeightRequest="1"
+                             Color="{AppThemeBinding Light=#F1F5F9, Dark=#2D2D42}"
+                             Margin="18,0"/>
+
+                    <!-- ── Replace Pass ────────────────────── -->
+                    <Grid Padding="18,16"
+                          ColumnDefinitions="Auto,*,Auto"
+                          ColumnSpacing="14">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ReplacePassCommand}"/>
+                        </Grid.GestureRecognizers>
+
+                        <Border WidthRequest="46"
+                                HeightRequest="46"
+                                BackgroundColor="{AppThemeBinding Light=#F0FDF4, Dark=#059669}"
+                                StrokeThickness="0"
+                                VerticalOptions="Center">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="14"/>
+                            </Border.StrokeShape>
+                            <Image Source="document_autosave_19005618.png"
+                                   WidthRequest="22" HeightRequest="22"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+                        </Border>
+
+                        <VerticalStackLayout Grid.Column="1"
+                                             Spacing="2"
+                                             VerticalOptions="Center">
+                            <Label Text="Replace Pass"
+                                   FontSize="15"
+                                   FontAttributes="Bold"
+                                   TextColor="{AppThemeBinding Light=#111827, Dark=#F9FAFB}"/>
+                            <Label Text="Issue a replacement card"
+                                   FontSize="12"
+                                   TextColor="{AppThemeBinding Light=#6B7280, Dark=#9CA3AF}"/>
+                        </VerticalStackLayout>
+
+                        <Label Grid.Column="2"
+                               Text="›"
+                               FontSize="24"
+                               TextColor="{AppThemeBinding Light=#9CA3AF, Dark=#6B7280}"
+                               VerticalOptions="Center"/>
+                    </Grid>
+
+                    <!-- Divider -->
+                    <BoxView HeightRequest="1"
+                             Color="{AppThemeBinding Light=#F1F5F9, Dark=#2D2D42}"
+                             Margin="18,0"/>
+
+                    <!-- ── From Archive ────────────────────── -->
+                    <Grid Padding="18,16"
+                          ColumnDefinitions="Auto,*,Auto"
+                          ColumnSpacing="14">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ArchiveCommand}"/>
+                        </Grid.GestureRecognizers>
+
+                        <Border WidthRequest="46"
+                                HeightRequest="46"
+                                BackgroundColor="{AppThemeBinding Light=#FFF7ED, Dark=#D97706}"
+                                StrokeThickness="0"
+                                VerticalOptions="Center">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="14"/>
+                            </Border.StrokeShape>
+                            <Image Source="file_download_10469576.png"
+                                   WidthRequest="22" HeightRequest="22"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+                        </Border>
+
+                        <VerticalStackLayout Grid.Column="1"
+                                             Spacing="2"
+                                             VerticalOptions="Center">
+                            <Label Text="From Archive"
+                                   FontSize="15"
+                                   FontAttributes="Bold"
+                                   TextColor="{AppThemeBinding Light=#111827, Dark=#F9FAFB}"/>
+                            <Label Text="Restore previously archived passes"
+                                   FontSize="12"
+                                   TextColor="{AppThemeBinding Light=#6B7280, Dark=#9CA3AF}"/>
+                        </VerticalStackLayout>
+
+                        <Label Grid.Column="2"
+                               Text="›"
+                               FontSize="24"
+                               TextColor="{AppThemeBinding Light=#9CA3AF, Dark=#6B7280}"
+                               VerticalOptions="Center"/>
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

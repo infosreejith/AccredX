@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="AccredX.Views.DetailForm5Page"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:dx="http://schemas.devexpress.com/maui"
+    xmlns:ios="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific;assembly=Microsoft.Maui.Controls"
+    xmlns:viewModels="clr-namespace:AccredX.ViewModels;assembly=AccredX"
+    x:DataType="viewModels:DetailForm5ViewModel"
+    ios:Page.UseSafeArea="True"
+    Title="Booking Details">
+
+    <ContentPage.BindingContext>
+        <viewModels:DetailForm5ViewModel />
+    </ContentPage.BindingContext>
+
+    <ContentPage.Resources>
+        <Style x:Key="FormComponent" TargetType="dx:FormItem">
+            <Setter Property="Padding" Value="0,16" />
+            <Setter Property="ArrowMargin" Value="16,0" />
+            <Setter Property="ShowSeparator" Value="False" />
+            <Setter Property="ImageWidth" Value="24" />
+            <Setter Property="ImageHeight" Value="24" />
+            <Setter Property="ImageMargin" Value="16,0" />
+            <Setter Property="ImageColor" Value="{dx:ThemeColor Key=OnSurfaceVariant}" />
+            <Setter Property="ArrowMargin" Value="16,0" />
+            <Setter Property="HorizontalSpacing" Value="0" />
+            <Setter Property="VerticalSpacing" Value="10" />
+            <Setter Property="TextFontSize" Value="16" />
+            <Setter Property="TextFontFamily" Value="Roboto" />
+            <Setter Property="DetailFontSize" Value="14" />
+            <Setter Property="DetailFontFamily" Value="Roboto" />
+            <Setter Property="DetailColor" Value="{dx:ThemeColor Key=OnSurfaceVariant}" />
+            <Setter Property="UseRippleEffect" Value="False" />
+            <Setter Property="SeparatorMargin" Value="16,0" />
+            <Setter Property="InlineContentTextColor" Value="{dx:ThemeColor Key=OnSurface}" />
+        </Style>
+    </ContentPage.Resources>
+
+    <dx:DXScrollView>
+        <dx:DXStackLayout>
+            <dx:DXBorder
+                Margin="8,16"
+                CornerRadius="12"
+                BackgroundColor="{dx:ThemeColor Key=PrimaryContainer}">
+                <Grid ColumnDefinitions="*,Auto">
+                    <dx:DXStackLayout
+                        Margin="16"
+                        ItemSpacing="8"
+                        VerticalOptions="Center">
+                        <Label
+                            Text="{Binding Address}"
+                            FontFamily="Roboto Medium"
+                            FontAttributes="Bold"
+                            TextColor="{dx:ThemeColor Key=OnPrimaryContainer}"
+                            FontSize="16" />
+                        <Label
+                            FontFamily="Roboto"
+                            TextColor="{dx:ThemeColor Key=OnPrimaryContainer}"
+                            FontSize="14">
+                            <Label.Text>
+                                <MultiBinding StringFormat="{}{0:MMM d} - {1:MMM d} • {2} room apartment">
+                                    <Binding Path="CheckInDate" />
+                                    <Binding Path="CheckOutDate" />
+                                    <Binding Path="RoomCount" />
+                                </MultiBinding>
+                            </Label.Text>
+                        </Label>
+                    </dx:DXStackLayout>
+                    <dx:DXImage
+                        Grid.Column="1"
+                        Source="house.jpg"
+                        HeightRequest="80"
+                        WidthRequest="80"
+                        Aspect="AspectFill" />
+                </Grid>
+            </dx:DXBorder>
+
+            <dx:FormItem
+                Style="{StaticResource FormComponent}"
+                ImageSource="users"
+                TapCommand="{Binding HandleActionCommand}"
+                UseRippleEffect="True"
+                Text="{Binding GuestCount, StringFormat='{0} guests'}" />
+            <dx:FormItem
+                Style="{StaticResource FormComponent}"
+                ImageSource="calendar"
+                Margin="0,0,0,16"
+                TapCommand="{Binding HandleActionCommand}"
+                UseRippleEffect="True"
+                ShowSeparator="True">
+                <dx:FormItem.Text>
+                    <MultiBinding StringFormat="{}{0:MMM d, yyyy} - {1:MMM d, yyyy}">
+                        <Binding Path="CheckInDate" />
+                        <Binding Path="CheckOutDate" />
+                    </MultiBinding>
+                </dx:FormItem.Text>
+            </dx:FormItem>
+
+            <dx:FormItem
+                Style="{StaticResource FormComponent}"
+                Margin="16,0"
+                InlineContent="{Binding Price, StringFormat='{0:C}'}">
+                <dx:FormItem.Text>
+                    <MultiBinding StringFormat="{}{0:C} * {1} night">
+                        <Binding Path="OneNightPrice" />
+                        <Binding Path="NightCount" />
+                    </MultiBinding>
+                </dx:FormItem.Text>
+            </dx:FormItem>
+            <dx:FormItem
+                Style="{StaticResource FormComponent}"
+                Margin="16,0"
+                Text="Service fee"
+                InlineContent="{Binding ServiceFee, StringFormat='{0:C}'}"
+                SeparatorMargin="0"
+                ShowSeparator="True" />
+
+            <dx:FormItem
+                Style="{StaticResource FormComponent}"
+                Text="Total"
+                TextFontFamily="Roboto Medium"
+                TextFontAttributes="Bold"
+                Margin="16"
+                SeparatorMargin="0"
+                ShowSeparator="True">
+                <dx:FormItem.InlineContentTemplate>
+                    <DataTemplate>
+                        <Label
+                            Text="{Binding TotalPrice, StringFormat='{0:C}'}"
+                            TextColor="{dx:ThemeColor Key=OnSurface}"
+                            FontSize="16"
+                            FontFamily="Roboto Medium"
+                            FontAttributes="Bold" />
+                    </DataTemplate>
+                </dx:FormItem.InlineContentTemplate>
+            </dx:FormItem>
+        </dx:DXStackLayout>
+    </dx:DXScrollView>
+</ContentPage>

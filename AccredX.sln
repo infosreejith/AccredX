@@ -1,0 +1,42 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{119C9F63-576A-47B2-A97A-6160DBA09327}") = "AccredX", "AccredX/AccredX.csproj", "{47BCFBCA-2919-4528-AC90-AD420C7E1093}"
+EndProject
+Project("{119C9F63-576A-47B2-A97A-6160DBA09327}") = "AccredX.Infrastructure", "AccredX.Infrastructure/AccredX.Infrastructure.csproj", "{05581DB7-BB85-49AA-9DA5-F38E028C35C9}"
+EndProject
+Project("{119C9F63-576A-47B2-A97A-6160DBA09327}") = "AccredX.Domain", "AccredX.Domain/AccredX.Domain.csproj", "{7EC0DB06-189F-4656-92D8-CBDD43D47382}"
+EndProject
+Project("{119C9F63-576A-47B2-A97A-6160DBA09327}") = "AccredX.WebApi", "AccredX.WebApi/AccredX.WebApi.csproj", "{2D6DA6D7-59AC-4702-ACF0-1197D31B4E0B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{47BCFBCA-2919-4528-AC90-AD420C7E1093}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{47BCFBCA-2919-4528-AC90-AD420C7E1093}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{47BCFBCA-2919-4528-AC90-AD420C7E1093}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{47BCFBCA-2919-4528-AC90-AD420C7E1093}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{47BCFBCA-2919-4528-AC90-AD420C7E1093}.Release|Any CPU.Build.0 = Release|Any CPU
+		{47BCFBCA-2919-4528-AC90-AD420C7E1093}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{05581DB7-BB85-49AA-9DA5-F38E028C35C9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{05581DB7-BB85-49AA-9DA5-F38E028C35C9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{05581DB7-BB85-49AA-9DA5-F38E028C35C9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{05581DB7-BB85-49AA-9DA5-F38E028C35C9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7EC0DB06-189F-4656-92D8-CBDD43D47382}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7EC0DB06-189F-4656-92D8-CBDD43D47382}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7EC0DB06-189F-4656-92D8-CBDD43D47382}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7EC0DB06-189F-4656-92D8-CBDD43D47382}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2D6DA6D7-59AC-4702-ACF0-1197D31B4E0B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2D6DA6D7-59AC-4702-ACF0-1197D31B4E0B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2D6DA6D7-59AC-4702-ACF0-1197D31B4E0B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2D6DA6D7-59AC-4702-ACF0-1197D31B4E0B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

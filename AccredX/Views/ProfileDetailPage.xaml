@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AccredX.Views.ProfileDetailPage"
+             xmlns:dx="http://schemas.devexpress.com/maui"
+             Title="Profile"
+             Shell.TabBarIsVisible="False"
+             BackgroundColor="{AppThemeBinding Light=#F5F6FA, Dark=#0F0F1B}">
+       <ScrollView>
+              <VerticalStackLayout Padding="20"
+                            Spacing="20">
+
+                     <!-- ================= HEADER ================= -->
+                     <Frame
+                            CornerRadius="20"
+                            Padding="20"
+                            BackgroundColor="{AppThemeBinding Light=White, Dark=#1C1C2E}"
+                            HasShadow="False">
+
+                            <VerticalStackLayout Spacing="12"
+                                                 HorizontalOptions="Center">
+
+                                   <!-- PHOTO -->
+                                   <Frame HeightRequest="120"
+                                          WidthRequest="120"
+                                          CornerRadius="60"
+                                          Padding="0"
+                                          IsClippedToBounds="True"
+                                          BackgroundColor="{AppThemeBinding Light=#E5E7EB, Dark=#2D2D42}">
+
+                                          <Image Source="{Binding Photo}"
+                                                 Aspect="AspectFill"/>
+                                   </Frame>
+
+                                   <!-- NAME -->
+                                   <Label Text="{Binding FullName}"
+                                          FontSize="22"
+                                          FontAttributes="Bold"
+                                          TextColor="{AppThemeBinding Light=#111827, Dark=#F9FAFB}"
+                                          HorizontalOptions="Center"/>
+
+                                   <Label Text="{Binding Designation}"
+                                          FontSize="15"
+                                          TextColor="{AppThemeBinding Light=#0D19BE, Dark=#818CF8}"
+                                          HorizontalOptions="Center"/>
+
+                                   <Label Text="{Binding Organisation}"
+                                          FontSize="14"
+                                          TextColor="{AppThemeBinding Light=#6B7280, Dark=#9CA3AF}"
+                                          HorizontalOptions="Center"/>
+                            </VerticalStackLayout>
+                     </Frame>
+
+                     <!-- ================= BASIC INFO ================= -->
+                     <Frame CornerRadius="16"
+                            Padding="16"
+                            BackgroundColor="{AppThemeBinding Light=White, Dark=#1C1C2E}"
+                            HasShadow="False">
+
+                            <Grid ColumnDefinitions="*,*"
+                                  RowDefinitions="Auto,Auto,Auto,Auto"
+                                  ColumnSpacing="16"
+                                  RowSpacing="12">
+
+                                   <Label Text="First Name:"
+                                                 Style="{StaticResource FieldLabel}"/>
+                                   <Label Text="{Binding FirstName}"
+                                                 Grid.Column="1"/>
+
+                                   <Label Text="Last Name:"
+                                                 Grid.Row="1"
+                                                 Style="{StaticResource FieldLabel}"/>
+                                   <Label Text="{Binding LastName}"
+                                                 Grid.Row="1"
+                                                 Grid.Column="1"/>
+
+                                   <Label Text="Popular Name:"
+                                                 Grid.Row="2"
+                                                 Style="{StaticResource FieldLabel}"/>
+                                   <Label Text="{Binding PopularName}"
+                                                 Grid.Row="2"
+                                                 Grid.Column="1"/>
+
+                                   <Label Text="Name (Arabic):"
+                                                 Grid.Row="3"
+                                                 Style="{StaticResource FieldLabel}"/>
+                                   <Label Text="{Binding NameArabic}"
+                                          Grid.Row="3"
+                                          Grid.Column="1"
+                                          FlowDirection="RightToLeft"/>
+                            </Grid>
+                     </Frame>
+
+                     <!-- ================= CONTACT ================= -->
+                     <Frame CornerRadius="16"
+                            Padding="16"
+                            BackgroundColor="{AppThemeBinding Light=White, Dark=#1C1C2E}"
+                            HasShadow="False">
+
+                            <Grid ColumnDefinitions="*,*"
+                                  RowDefinitions="Auto,Auto,Auto"
+                                  ColumnSpacing="16"
+                                  RowSpacing="12">
+
+                                   <Label Text="Phone No:"
+                                                 Style="{StaticResource FieldLabel}"/>
+                                   <Label Text="{Binding PhoneNo}"
+                                                 Grid.Column="1"/>
+
+                                   <Label Text="Email:"
+                                                 Grid.Row="1"
+                                                 Style="{StaticResource FieldLabel}"/>
+                                   <Label Text="{Binding Email}"
+                                                 Grid.Row="1"
+                                                 Grid.Column="1"/>
+
+                                   <Label Text="DOB:"
+                                                 Grid.Row="2"
+                                                 Style="{StaticResource FieldLabel}"/>
+                                   <Label Text="{Binding DOB}"
+                                                 Grid.Row="2"
+                                                 Grid.Column="1"/>
+                            </Grid>
+                     </Frame>
+
+                     <!-- ================= IDENTITY ================= -->
+                     <Frame CornerRadius="16"
+                            Padding="16"
+                            BackgroundColor="{AppThemeBinding Light=White, Dark=#1C1C2E}"
+                            HasShadow="False">
+
+                            <Grid ColumnDefinitions="*,*"
+                                  RowDefinitions="Auto,Auto,Auto"
+                                  ColumnSpacing="16"
+                                  RowSpacing="12">
+
+                                   <Label Text="FAID No:"
+                                                 Style="{StaticResource FieldLabel}"/>
+                                   <Label Text="{Binding FAIDNo}"
+                                                 Grid.Column="1"/>
+
+                                   <Label Text="Passport No:"
+                                                 Grid.Row="1"
+                                                 Style="{StaticResource FieldLabel}"/>
+                                   <Label Text="{Binding PassportNo}"
+                                                 Grid.Row="1"
+                                                 Grid.Column="1"/>
+
+                                   <Label Text="Emirates ID:"
+                                                 Grid.Row="2"
+                                                 Style="{StaticResource FieldLabel}"/>
+                                   <Label Text="{Binding EmiratesId}"
+                                                 Grid.Row="2"
+                                                 Grid.Column="1"/>
+                            </Grid>
+                     </Frame>
+
+                     <!-- ================= WORK INFO ================= -->
+                     <Frame CornerRadius="16"
+                            Padding="16"
+                            BackgroundColor="{AppThemeBinding Light=White, Dark=#1C1C2E}"
+                            HasShadow="False">
+
+                            <Grid ColumnDefinitions="*,*"
+                                  RowDefinitions="Auto,Auto,Auto"
+                                  ColumnSpacing="16"
+                                  RowSpacing="12">
+
+                                   <Label Text="Category:"
+                                                 Style="{StaticResource FieldLabel}"/>
+                                   <Label Text="{Binding CategoryName}"
+                                                 Grid.Column="1"/>
+
+                                   <Label Text="Nationality:"
+                                                 Grid.Row="1"
+                                                 Style="{StaticResource FieldLabel}"/>
+                                   <Label Text="{Binding Nationality}"
+                                                 Grid.Row="1"
+                                                 Grid.Column="1"/>
+
+                                   <Label Text="Designation:"
+                                                 Grid.Row="2"
+                                                 Style="{StaticResource FieldLabel}"/>
+                                   <Label Text="{Binding Designation}"
+                                                 Grid.Row="2"
+                                                 Grid.Column="1"/>
+                            </Grid>
+                     </Frame>
+
+                     <!-- ================= ACCESS ZONES ================= -->
+                     <Frame CornerRadius="16"
+                            Padding="16"
+                            BackgroundColor="{AppThemeBinding Light=White, Dark=#1C1C2E}"
+                            HasShadow="False">
+
+                            <VerticalStackLayout Spacing="10">
+                                   <Label Text="Access Zones"
+                                          FontSize="16"
+                                          FontAttributes="Bold"/>
+
+                                   <FlexLayout
+                                          BindableLayout.ItemsSource="{Binding AccessZones}"
+                                          Wrap="Wrap"
+                                          JustifyContent="Start">
+
+                                          <BindableLayout.ItemTemplate>
+                                                 <DataTemplate>
+                                                        <Frame Padding="10,4"
+                                                               Margin="4"
+                                                               CornerRadius="12"
+                                                               BackgroundColor="{AppThemeBinding Light=#EEF2FF, Dark=#1E2045}">
+                                                               <Label Text="{Binding .}"
+                                                                      FontSize="12"
+                                                                      TextColor="{AppThemeBinding Light=#0D19BE, Dark=#A5B4FC}"/>
+                                                        </Frame>
+                                                 </DataTemplate>
+                                          </BindableLayout.ItemTemplate>
+                                   </FlexLayout>
+                            </VerticalStackLayout>
+                     </Frame>
+
+                     <!-- ================= VENUES ================= -->
+                     <Frame CornerRadius="16"
+                            Padding="16"
+                            BackgroundColor="{AppThemeBinding Light=White, Dark=#1C1C2E}"
+                            HasShadow="False">
+
+                            <VerticalStackLayout Spacing="10">
+                                   <Label Text="Venues"
+                                          FontSize="16"
+                                          FontAttributes="Bold"/>
+
+                                   <FlexLayout
+                                          BindableLayout.ItemsSource="{Binding Venues}"
+                                          Wrap="Wrap">
+
+                                          <BindableLayout.ItemTemplate>
+                                                 <DataTemplate>
+                                                        <Frame Padding="10,4"
+                                                               Margin="4"
+                                                               CornerRadius="12"
+                                                               BackgroundColor="#DCFCE7">
+                                                               <Label Text="{Binding .}"
+                                                                      FontSize="12"
+                                                                      TextColor="#166534"/>
+                                                        </Frame>
+                                                 </DataTemplate>
+                                          </BindableLayout.ItemTemplate>
+                                   </FlexLayout>
+                            </VerticalStackLayout>
+                     </Frame>
+
+                     <!-- ================= REMARK ================= -->
+                     <Frame CornerRadius="16"
+                            Padding="16"
+                            BackgroundColor="{AppThemeBinding Light=White, Dark=#1C1C2E}"
+                            HasShadow="False">
+
+                            <VerticalStackLayout>
+                                   <Label Text="Remark"
+                                          FontSize="16"
+                                          FontAttributes="Bold"/>
+                                   <Label Text="{Binding Remark}"
+                                          FontSize="14"
+                                          TextColor="{AppThemeBinding Light=#374151, Dark=#D1D5DB}"/>
+                            </VerticalStackLayout>
+                     </Frame>
+
+              </VerticalStackLayout>
+       </ScrollView>
+</ContentPage>

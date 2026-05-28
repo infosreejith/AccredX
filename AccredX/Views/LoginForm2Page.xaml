@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="AccredX.Views.LoginForm2Page"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:dx="http://schemas.devexpress.com/maui"
+    xmlns:ios="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific;assembly=Microsoft.Maui.Controls"
+    xmlns:viewModels="clr-namespace:AccredX.ViewModels;assembly=AccredX"
+    x:DataType="viewModels:LoginForm2ViewModel"
+    ios:Page.UseSafeArea="True"
+    HideSoftInputOnTapped="True"
+    Title="Sign In">
+
+    <ContentPage.BindingContext>
+        <viewModels:LoginForm2ViewModel/>
+    </ContentPage.BindingContext>
+
+
+    <dx:DXScrollView>
+        <Grid Padding="24"
+              VerticalOptions="Center">
+
+            <!-- White Card -->
+            <Border
+                Style="{StaticResource shadowBorder}"
+                BackgroundColor="{StaticResource White}"
+                Padding="28">
+
+                <dx:DXStackLayout ItemSpacing="16">
+
+                    <!-- Header -->
+                    <Label
+                        Text="Welcome Back"
+                        FontFamily="Roboto Medium"
+                        FontSize="26"
+                        HorizontalTextAlignment="Center"
+                        TextColor="{StaticResource TonalForeground}"/>
+
+                    <Label
+                        Text="Sign in to your account"
+                        FontSize="14"
+                        HorizontalTextAlignment="Center"
+                        TextColor="{StaticResource Gray500}"/>
+
+                    <!-- Username -->
+                    <dx:TextEdit
+                        Style="{StaticResource OvalTextEditStyle}"
+                        LabelText="Username"
+                        StartIcon="user"
+                        Text="{Binding UserName}"
+                        AutofillContentType="Username"/>
+
+                    <!-- Password -->
+                    <dx:PasswordEdit
+                        Style="{StaticResource OvalPasswordEditStyle}"
+                        LabelText="Password"
+                        StartIcon="lock"
+                        Text="{Binding Password}"
+                        AutofillContentType="Password"
+                        PasswordIconVisibility="Auto"
+                        HasError="{Binding HasError}"
+                        ErrorText="Incorrect password"
+                        IsErrorIconVisible="False"/>
+
+                    <!-- Loader -->
+                    <ActivityIndicator
+                        IsVisible="{Binding IsBusy}"
+                        IsRunning="{Binding IsBusy}"
+                        HeightRequest="24"/>
+
+                    <!-- CTA -->
+                    <dx:DXButton
+                        Content="Sign In"
+                        HeightRequest="48"
+                        CornerRadius="24"
+                        FontSize="16"
+                        BackgroundColor="{StaticResource Primary}"
+                        TextColor="{StaticResource White}"
+                        Command="{Binding LoginCommand}"/>
+
+                </dx:DXStackLayout>
+            </Border>
+        </Grid>
+    </dx:DXScrollView>
+</ContentPage>

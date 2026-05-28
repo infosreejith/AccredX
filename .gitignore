@@ -1,0 +1,64 @@
+## .NET / MAUI
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.vscode/settings.json
+
+## NuGet
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+## macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+*.orig
+
+## iOS build
+**/*.ipa
+**/*.dSYM.zip
+**/*.dSYM
+**/DerivedData/
+
+## Android build
+**/*.apk
+**/*.aab
+**/*.ap_
+**/*.dex
+
+## Rider / JetBrains
+.idea/
+
+## MSBuild / build caches
+*.cache
+*.lscache
+msbuild.log
+msbuild.binlog
+
+## Test results
+TestResults/
+*.trx
+*.coverage
+
+## Secrets — never commit real production keys
+# appsettings.Production.json is listed here as a reminder;
+# appsettings.json (dev defaults) IS committed intentionally.
+appsettings.Production.json
+
+## DataProtection keys (runtime-generated)
+DataProtection-Keys/
+
+## SQLite dev database
+*.db
+*.db-shm
+*.db-wal

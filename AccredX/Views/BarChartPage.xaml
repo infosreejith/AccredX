@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="AccredX.Views.BarChartPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:dx="http://schemas.devexpress.com/maui"
+    xmlns:views="clr-namespace:AccredX.Views"
+    xmlns:vm="clr-namespace:AccredX.ViewModels"
+    Title="Bar Chart Page">
+    
+    <ContentPage.BindingContext>
+        <vm:BarChartViewModel />
+    </ContentPage.BindingContext>
+    
+    <ContentPage.Resources>
+        <dx:TextStyle
+            x:Key="axisTextStyle"
+            Size="12"
+            Color="{dx:ThemeColor OnSurfaceVariant}" />
+        <dx:AxisLabel x:Key="axisLabel">
+            <dx:AxisLabel.Style>
+                <dx:AxisLabelStyle TextStyle="{StaticResource axisTextStyle}" />
+            </dx:AxisLabel.Style>
+        </dx:AxisLabel>
+        <DataTemplate x:Key="mainLegendItemTemplate" x:DataType="vm:LegendItemInfo">
+            <dx:DXStackLayout
+                HeightRequest="20"
+                ItemSpacing="4"
+                Orientation="Horizontal">
+                <Ellipse
+                    Fill="{Binding Year, Converter={views:BarColorConverter}}"
+                    HeightRequest="12"
+                    WidthRequest="12" />
+                <Label
+                    Text="{Binding Year}"
+                    TextColor="{dx:ThemeColor OnSurfaceVariant}"
+                    WidthRequest="60" />
+                <Label
+                    Text="{Binding Value, StringFormat='{0:N0}'}"
+                    TextColor="{dx:ThemeColor OnSurface}"
+                    WidthRequest="60" />
+            </dx:DXStackLayout>
+        </DataTemplate>
+        <DataTemplate x:Key="extendedLegendItemTemplate">
+            <Label
+                HeightRequest="20"
+                Text="{Binding StringFormat='{0:N0}'}"
+                TextColor="{dx:ThemeColor OnSurface}" />
+        </DataTemplate>
+    </ContentPage.Resources>
+    
+    <Grid Padding="16" RowDefinitions="Auto, Auto, Auto, Auto, *">
+        <Label
+            FontAttributes="Bold"
+            FontSize="17"
+            Text="Revenue ($) by Country"
+            TextColor="{dx:ThemeColor OnSurface}" />
+        <Label
+            Grid.Row="1"
+            Margin="0,4,0,0"
+            FontSize="15"
+            Text="Updated 15 min ago"
+            TextColor="{dx:ThemeColor OnSurfaceVariant}" />
+        <Grid
+            Grid.Row="2"
+            Margin="0,16,0,0"
+            ColumnDefinitions="250, *"
+            RowDefinitions="20,Auto"
+            RowSpacing="12">
+            <Label
+                FontAttributes="Bold"
+                Text="All Countries ($)"
+                FontSize="15"
+                TextColor="{dx:ThemeColor OnSurfaceVariant}" />
+            <Label
+                Grid.Column="1"
+                FontAttributes="Bold"
+                FontSize="15"
+                TextColor="{dx:ThemeColor OnSurfaceVariant}"
+                Text="{Binding SelectedCountry, StringFormat='{0} ($)', TargetNullValue=''}" />
+            <dx:DXStackLayout
+                Grid.Row="1"
+                BindableLayout.ItemTemplate="{StaticResource mainLegendItemTemplate}"
+                BindableLayout.ItemsSource="{Binding MainLegendItems}"
+                ItemSpacing="12" />
+            <dx:DXStackLayout
+                Grid.Row="1"
+                Grid.Column="1"
+                BindableLayout.ItemTemplate="{StaticResource extendedLegendItemTemplate}"
+                BindableLayout.ItemsSource="{Binding ExtendedLegendItems}"
+                ItemSpacing="12" />
+        </Grid>
+        <Label
+            Grid.Row="3"
+            Margin="0,16,0,0"
+            FontAttributes="Bold"
+            Text="Revenue ($)"
+            TextColor="{dx:ThemeColor OnSurfaceVariant}" />
+        <dx:ChartView
+            x:Name="chartView"
+            Grid.Row="4"
+            SelectionKind="Point"
+            SelectionMode="Multiple">
+            <dx:ChartView.SeriesDataTemplate>
+                <dx:SeriesTemplateAdapter
+                    x:Name="dataAdapter"
+                    ArgumentDataMember="Country"
+                    DataSource="{Binding RevenueData}"
+                    SeriesDataMember="Year">
+                    <dx:SeriesTemplateAdapter.ValueDataMembers>
+                        <dx:ValueDataMember Member="Revenue" Type="Value" />
+                    </dx:SeriesTemplateAdapter.ValueDataMembers>
+                    <dx:SeriesTemplateAdapter.SeriesTemplate>
+                        <DataTemplate>
+                            <dx:BarSeries DisplayName="{Binding Path=SeriesDataMemberValue}">
+                                <dx:BarSeries.Style>
+                                    <dx:BarSeriesStyle Fill="{Binding SeriesDataMemberValue, Converter={views:BarColorConverter}}" />
+                                </dx:BarSeries.Style>
+                            </dx:BarSeries>
+                        </DataTemplate>
+                    </dx:SeriesTemplateAdapter.SeriesTemplate>
+                </dx:SeriesTemplateAdapter>
+            </dx:ChartView.SeriesDataTemplate>
+            <dx:ChartView.AxisX>
+                <dx:QualitativeAxisX Label="{StaticResource axisLabel}" />
+            </dx:ChartView.AxisX>
+            <dx:ChartView.AxisY>
+                <dx:NumericAxisY Label="{StaticResource axisLabel}" LabelTextFormatter="{views:LabelTextFormatter}">
+                    <dx:NumericAxisY.Range>
+                        <dx:NumericRange SideMargin="0" />
+                    </dx:NumericAxisY.Range>
+                </dx:NumericAxisY>
+            </dx:ChartView.AxisY>
+            <dx:ChartView.ChartStyle>
+                <dx:ChartStyle Padding="0" BackgroundColor="{dx:ThemeColor Surface}" />
+            </dx:ChartView.ChartStyle>
+            <dx:ChartView.Behaviors>
+                <views:ChartGroupSelectionBehavior SelectedArgument="{Binding BindingContext.SelectedCountry, Source={x:Reference chartView}, Mode=TwoWay}" SeriesCount="{Binding BindingContext.SeriesCount, Source={x:Reference chartView}}" />
+            </dx:ChartView.Behaviors>
+        </dx:ChartView>
+    </Grid>
+</ContentPage>

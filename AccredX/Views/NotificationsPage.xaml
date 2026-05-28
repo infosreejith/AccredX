@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AccredX.Views.NotificationsPage"
+             Title="Notifications"
+             BackgroundColor="{AppThemeBinding Light=#F5F6FA, Dark=#0F0F1B}">
+
+    <Grid Padding="16"
+          RowDefinitions="Auto,*"
+          RowSpacing="12">
+
+        <!-- HEADER -->
+        <VerticalStackLayout Spacing="4">
+            <Label
+                Text="Notifications"
+                FontSize="22"
+                FontAttributes="Bold"
+                TextColor="{AppThemeBinding Light=#111827, Dark=#F9FAFB}"/>
+
+            <Label
+                Text="Recent activity and updates"
+                FontSize="13"
+                TextColor="{AppThemeBinding Light=#6B7280, Dark=#9CA3AF}"/>
+        </VerticalStackLayout>
+
+        <!-- LIST -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="12">
+
+                <!-- UNREAD NOTIFICATION -->
+                <Frame
+                    Padding="14"
+                    CornerRadius="16"
+                    BackgroundColor="{AppThemeBinding Light=#EEF2FF, Dark=#1E2045}"
+                    BorderColor="{AppThemeBinding Light=#C7D2FE, Dark=#2D2D42}"
+                    HasShadow="False">
+
+                    <Grid ColumnDefinitions="Auto,*,Auto"
+                          ColumnSpacing="12">
+
+                        <!-- ICON -->
+                        <Frame HeightRequest="40"
+                               WidthRequest="40"
+                               CornerRadius="20"
+                               BackgroundColor="#0D19BE"
+                               HasShadow="False">
+
+                            <Label Text="👤"
+                                   FontSize="18"
+                                   HorizontalTextAlignment="Center"
+                                   VerticalTextAlignment="Center"/>
+                        </Frame>
+
+                        <!-- TEXT -->
+                        <VerticalStackLayout Grid.Column="1"
+                                Spacing="4">
+                            <Label
+                                Text="New user pending approval"
+                                FontSize="15"
+                                FontAttributes="Bold"
+                                TextColor="{AppThemeBinding Light=#111827, Dark=#F9FAFB}"/>
+                            <Label
+                                Text="John Smith requires approval"
+                                FontSize="12"
+                                TextColor="{AppThemeBinding Light=#374151, Dark=#D1D5DB}"/>
+                            <Label
+                                Text="2 minutes ago"
+                                FontSize="11"
+                                TextColor="{AppThemeBinding Light=#6B7280, Dark=#9CA3AF}"/>
+                        </VerticalStackLayout>
+
+                        <!-- UNREAD DOT -->
+                        <BoxView Grid.Column="2"
+                                 HeightRequest="8"
+                                 WidthRequest="8"
+                                 CornerRadius="4"
+                                 BackgroundColor="#0D19BE"
+                                 VerticalOptions="Center"/>
+                    </Grid>
+                </Frame>
+
+                <!-- READ NOTIFICATION -->
+                <Frame
+                    Padding="14"
+                    CornerRadius="16"
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#1C1C2E}"
+                    BorderColor="{AppThemeBinding Light=#E5E7EB, Dark=#2D2D42}"
+                    HasShadow="False">
+
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="12">
+
+                        <Frame HeightRequest="40"
+                               WidthRequest="40"
+                               CornerRadius="20"
+                               BackgroundColor="{AppThemeBinding Light=#E5E7EB, Dark=#2D2D42}"
+                               HasShadow="False">
+
+                            <Label Text="✅"
+                                   FontSize="18"
+                                   HorizontalTextAlignment="Center"
+                                   VerticalTextAlignment="Center"/>
+                        </Frame>
+
+                        <VerticalStackLayout Grid.Column="1"
+                                Spacing="4">
+                            <Label
+                                Text="User approved"
+                                FontSize="15"
+                                FontAttributes="Bold"
+                                TextColor="{AppThemeBinding Light=#111827, Dark=#F9FAFB}"/>
+                            <Label
+                                Text="Emily Clark approved successfully"
+                                FontSize="12"
+                                TextColor="{AppThemeBinding Light=#6B7280, Dark=#9CA3AF}"/>
+                            <Label
+                                Text="Yesterday"
+                                FontSize="11"
+                                TextColor="{AppThemeBinding Light=#9CA3AF, Dark=#6B7280}"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                </Frame>
+
+                <!-- EMPTY STATE (keep hidden when list has data) -->
+                <!--
+                <VerticalStackLayout
+                    Padding="40"
+                    Spacing="12"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center">
+
+                    <Label Text="🔕"
+                           FontSize="36"
+                           HorizontalTextAlignment="Center"/>
+
+                    <Label Text="No notifications"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#111827"/>
+
+                    <Label Text="You're all caught up!"
+                           FontSize="13"
+                           TextColor="#6B7280"
+                           HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+                -->
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+    </Grid>
+</ContentPage>

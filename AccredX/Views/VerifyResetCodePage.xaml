@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AccredX.Views.VerifyResetCodePage"
+             Title="Verify Code"
+             BackgroundColor="{AppThemeBinding Light=White, Dark=#1C1C2E}"
+             Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="24"
+            Spacing="24"
+            VerticalOptions="Center">
+
+            <!-- TITLE -->
+            <Label
+                Text="Check your email"
+                FontSize="26"
+                FontAttributes="Bold"
+                HorizontalTextAlignment="Center"
+                TextColor="{AppThemeBinding Light=#0D19BE, Dark=#818CF8}"/>
+
+            <!-- SUBTITLE -->
+            <Label FontSize="15"
+                   TextColor="{AppThemeBinding Light=#6B7280, Dark=#9CA3AF}">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="We sent a reset code to "/>
+                        <Span Text="{Binding MaskedEmail}"
+                              FontAttributes="Bold"/>
+                        <Span Text="&#10;Enter the 4 digit code mentioned in the email"/>
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+
+            <!-- 🔢 OTP BOXES (4 DIGIT) -->
+            <HorizontalStackLayout
+                Spacing="16"
+                HorizontalOptions="Center">
+
+                <Border Style="{StaticResource OtpFrame}">
+                    <Entry x:Name="Otp1"
+                           MaxLength="1"
+                           Keyboard="Numeric"
+                           TextChanged="OnOtpTextChanged"
+                           HorizontalTextAlignment="Center"/>
+                </Border>
+
+                <Border Style="{StaticResource OtpFrame}">
+                    <Entry x:Name="Otp2"
+                           MaxLength="1"
+                           Keyboard="Numeric"
+                           TextChanged="OnOtpTextChanged"
+                           HorizontalTextAlignment="Center"/>
+                </Border>
+
+                <Border Style="{StaticResource OtpFrame}">
+                    <Entry x:Name="Otp3"
+                           MaxLength="1"
+                           Keyboard="Numeric"
+                           TextChanged="OnOtpTextChanged"
+                           HorizontalTextAlignment="Center"/>
+                </Border>
+
+                <Border Style="{StaticResource OtpFrame}">
+                    <Entry x:Name="Otp4"
+                           MaxLength="1"
+                           Keyboard="Numeric"
+                           TextChanged="OnOtpTextChanged"
+                           HorizontalTextAlignment="Center"/>
+                </Border>
+
+            </HorizontalStackLayout>
+
+            <!-- VERIFY -->
+            <Button
+                Text="Verify Code"
+                HeightRequest="56"
+                CornerRadius="28"
+                FontSize="16"
+                FontAttributes="Bold"
+                BackgroundColor="#ff125a"
+                TextColor="White"
+                Clicked="OnVerifyClicked"/>
+
+            <!-- BACK TO LOGIN -->
+            <Button
+                Text="Back to Login"
+                HeightRequest="56"
+                CornerRadius="28"
+                FontSize="15"
+                FontAttributes="Bold"
+                BackgroundColor="#EEF0F3"
+                TextColor="{AppThemeBinding Light=#0D19BE, Dark=#818CF8}"
+                BorderColor="{AppThemeBinding Light=#E5E7EB, Dark=#2D2D42}"
+                BorderWidth="1"
+                Clicked="OnBackToLoginClicked"/>
+
+            <!-- RESEND -->
+            <HorizontalStackLayout HorizontalOptions="Center">
+                <Label
+                    Text="Haven’t got the email yet?"
+                    FontSize="14"
+                    TextColor="{AppThemeBinding Light=#6B7280, Dark=#9CA3AF}"/>
+                <Label
+                    Text=" Resend email"
+                    FontSize="14"
+                    FontAttributes="Bold"
+                    TextColor="{AppThemeBinding Light=#0D19BE, Dark=#818CF8}"
+                    TextDecorations="Underline">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnResendTapped"/>
+                    </Label.GestureRecognizers>
+                </Label>
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="AccredX.Views.ListSortPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:dx="http://schemas.devexpress.com/maui"
+    xmlns:viewModels="clr-namespace:AccredX.ViewModels;assembly=AccredX"
+    x:DataType="viewModels:ListSortViewModel"
+    Title="List Sorting">
+
+    <ContentPage.BindingContext>
+        <viewModels:ListSortViewModel />
+    </ContentPage.BindingContext>
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem IconImageSource="sort" Command="{Binding Source={x:Reference bottomSheet}, Path=Commands.Show}" />
+    </ContentPage.ToolbarItems>
+
+    <ContentPage.Resources>
+        <ControlTemplate x:Key="RadioButtonTemplate">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+                <dx:DXBorder
+                    WidthRequest="20"
+                    HeightRequest="20"
+                    CornerRadius="10"
+                    BorderThickness="2"
+                    BorderColor="{dx:ThemeColor Key=Primary}">
+                    <dx:DXBorder
+                        x:Name="check"
+                        BackgroundColor="{dx:ThemeColor Key=Primary}"
+                        WidthRequest="10"
+                        HeightRequest="10"
+                        CornerRadius="5" />
+                </dx:DXBorder>
+                <Label
+                    Grid.Column="1"
+                    Text="{TemplateBinding Content}"
+                    FontFamily="Roboto"
+                    FontSize="16"
+                    TextColor="{dx:ThemeColor Key=OnSurface}" />
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroupList>
+                        <VisualStateGroup Name="CheckedStates">
+                            <VisualState Name="Checked">
+                                <VisualState.Setters>
+                                    <Setter TargetName="check" Property="Opacity" Value="1" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState Name="Unchecked">
+                                <VisualState.Setters>
+                                    <Setter TargetName="check" Property="Opacity" Value="0" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </VisualStateManager.VisualStateGroups>
+            </Grid>
+        </ControlTemplate>
+
+        <Style x:Key="RadioButtonItem" TargetType="RadioButton">
+            <Setter Property="BackgroundColor" Value="Transparent" />
+            <Setter Property="ControlTemplate" Value="{StaticResource RadioButtonTemplate}" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid>
+        <dx:DXCollectionView
+            UseRippleEffect="True"
+            ItemsSource="{Binding Items}"
+            TapCommand="{Binding HandleActionCommand}">
+
+            <dx:DXCollectionView.SortDescriptions>
+                <dx:SortDescription FieldName="{Binding SortFieldName}" SortOrder="{Binding SortOrder}" />
+            </dx:DXCollectionView.SortDescriptions>
+
+            <dx:DXCollectionView.ItemTemplate>
+                <DataTemplate x:DataType="viewModels:ProductItem">
+                    <Grid
+                        ColumnDefinitions="Auto,*,Auto"
+                        Margin="16,8"
+                        ColumnSpacing="16">
+                        <dx:DXImage
+                            Source="placeholder56.jpg"
+                            WidthRequest="56"
+                            HeightRequest="56" />
+                        <dx:DXStackLayout
+                            Grid.Column="1"
+                            VerticalOptions="Center"
+                            ItemSpacing="4">
+                            <Label
+                                Text="{Binding Name}"
+                                TextColor="{dx:ThemeColor Key=OnSurface}"
+                                FontSize="16"
+                                FontFamily="Roboto" />
+                            <dx:DXContentPresenter
+                                Icon="rating"
+                                IconWidth="16"
+                                IconHeight="16"
+                                IconIndent="6"
+                                IconColor="#FBCB60"
+                                Content="{Binding Raiting, StringFormat='{0:#.#}'}"
+                                TextColor="{dx:ThemeColor Key=OnSurfaceVariant}"
+                                VerticalContentAlignment="Center"
+                                FontSize="14"
+                                FontAttributes="Bold"
+                                FontFamily="Roboto Medium" />
+                        </dx:DXStackLayout>
+                        <Label
+                            Grid.Column="2"
+                            Text="{Binding Price, StringFormat='{0:C}'}"
+                            TextColor="{dx:ThemeColor Key=OnSurface}"
+                            FontSize="15"
+                            FontFamily="Roboto Medium"
+                            FontAttributes="Bold"
+                            VerticalOptions="Center" />
+                    </Grid>
+                </DataTemplate>
+            </dx:DXCollectionView.ItemTemplate>
+        </dx:DXCollectionView>
+
+        <dx:BottomSheet
+            x:Name="bottomSheet"
+            UpdateSizeToContent="True"
+            AllowedState="HalfExpanded">
+            <dx:DXStackLayout ItemSpacing="32" Margin="16,4">
+                <RadioButton
+                    Style="{StaticResource RadioButtonItem}"
+                    Content="High rating"
+                    IsChecked="{Binding IsRatingChecked}" />
+                <RadioButton
+                    Style="{StaticResource RadioButtonItem}"
+                    Content="Most Popular"
+                    IsChecked="{Binding IsPopularChecked}" />
+                <RadioButton
+                    Style="{StaticResource RadioButtonItem}"
+                    Content="Chiper"
+                    IsChecked="{Binding IsChiperChecked}" />
+                <RadioButton
+                    Style="{StaticResource RadioButtonItem}"
+                    Content="Higher"
+                    IsChecked="{Binding IsHigherChecked}" />
+            </dx:DXStackLayout>
+        </dx:BottomSheet>
+    </Grid>
+</ContentPage>

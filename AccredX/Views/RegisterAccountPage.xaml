@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:dx="http://schemas.devexpress.com/maui"
+             x:Class="AccredX.Views.RegisterAccountPage"
+             BackgroundColor="{AppThemeBinding Light=White, Dark=#1C1C2E}"
+             Shell.NavBarIsVisible="False"
+             Title="Register">
+
+    <Grid RowDefinitions="*">
+
+        <!-- 🔵 HEADER IMAGE
+        <Grid>
+            <Image
+                Source="login.png"
+                Aspect="AspectFill"/>
+
+            Curved white bottom
+            <Border
+                BackgroundColor="{AppThemeBinding Light=White, Dark=#1C1C2E}"
+                StrokeThickness="0"
+                VerticalOptions="End"
+                HeightRequest="60">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="36,36,0,0"/>
+                </Border.StrokeShape>
+            </Border>
+        </Grid> -->
+
+        <!-- 🌱 CONTENT -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout
+                Padding="24"
+                Spacing="18">
+
+                <!-- Title -->
+                <Label
+                    Text="Register Account"
+                    FontSize="28"
+                    FontAttributes="Bold"
+                    HorizontalTextAlignment="Center"
+                    TextColor="{AppThemeBinding Light=#0D19BE, Dark=#818CF8}"/>
+
+                <Label
+                    Text="Create your new account"
+                    FontSize="15"
+                    HorizontalTextAlignment="Center"
+                    TextColor="#9E9E9E"/>
+
+                <!-- 👤 NAME -->
+                <Border Style="{StaticResource PillInput}">
+                    <HorizontalStackLayout Style="{StaticResource PillContent}">
+                        <Image Source="user.png"
+                               Style="{StaticResource PillIcon}"/>
+                        <dx:TextEdit PlaceholderText="Full Name"
+                                     Style="{StaticResource PillText}"/>
+                    </HorizontalStackLayout>
+                </Border>
+
+                <!-- 🏢 COMPANY -->
+                <Border Style="{StaticResource PillInput}">
+                    <HorizontalStackLayout Style="{StaticResource PillContent}">
+                        <Image Source="company.png"
+                               Style="{StaticResource PillIcon}"/>
+                        <dx:TextEdit PlaceholderText="Company"
+                                     Style="{StaticResource PillText}"/>
+                    </HorizontalStackLayout>
+                </Border>
+
+                <!-- 🪪 EMIRATES ID -->
+                <Border Style="{StaticResource PillInput}">
+                    <HorizontalStackLayout Style="{StaticResource PillContent}">
+                        <Image Source="payment.png"
+                               Style="{StaticResource PillIcon}"/>
+                        <dx:TextEdit PlaceholderText="Emirates ID"
+                                     Style="{StaticResource PillText}"/>
+                    </HorizontalStackLayout>
+                </Border>
+
+                <!-- 📞 PHONE -->
+                <Border Style="{StaticResource PillInput}">
+                    <HorizontalStackLayout Style="{StaticResource PillContent}">
+                        <Image Source="phone.png"
+                               Style="{StaticResource PillIcon}"/>
+                        <dx:TextEdit
+                            PlaceholderText="Phone"
+                            Keyboard="Telephone"
+                            Style="{StaticResource PillText}"/>
+                    </HorizontalStackLayout>
+                </Border>
+
+                <!-- 📧 EMAIL -->
+                <Border Style="{StaticResource PillInput}">
+                    <HorizontalStackLayout Style="{StaticResource PillContent}">
+                        <Image Source="mail.png"
+                               Style="{StaticResource PillIcon}"/>
+                        <dx:TextEdit
+                            PlaceholderText="Email"
+                            Keyboard="Email"
+                            Style="{StaticResource PillText}"/>
+                    </HorizontalStackLayout>
+                </Border>
+
+                <!-- 👤 USERNAME -->
+                <Border Style="{StaticResource PillInput}">
+                    <HorizontalStackLayout Style="{StaticResource PillContent}">
+                        <Image Source="user.png"
+                               Style="{StaticResource PillIcon}"/>
+                        <dx:TextEdit PlaceholderText="Username"
+                                     Style="{StaticResource PillText}"/>
+                    </HorizontalStackLayout>
+                </Border>
+
+                <!-- 🔒 PASSWORD -->
+                <Border Style="{StaticResource PillInput}">
+                    <HorizontalStackLayout Style="{StaticResource PillContent}">
+                        <Image Source="lock.png"
+                               Style="{StaticResource PillIcon}"/>
+                        <dx:PasswordEdit
+                            PlaceholderText="Password"
+                            PasswordIconVisibility="Never"
+                            Style="{StaticResource PillText}"/>
+                    </HorizontalStackLayout>
+                </Border>
+
+                <!-- 🔒 CONFIRM PASSWORD -->
+                <Border Style="{StaticResource PillInput}">
+                    <HorizontalStackLayout Style="{StaticResource PillContent}">
+                        <Image Source="lock.png"
+                               Style="{StaticResource PillIcon}"/>
+                        <dx:PasswordEdit
+                            PlaceholderText="Confirm Password"
+                            PasswordIconVisibility="Never"
+                            Style="{StaticResource PillText}"/>
+                    </HorizontalStackLayout>
+                </Border>
+
+                <!-- 🔴 REGISTER BUTTON -->
+                <dx:SimpleButton
+                    Text="Register"
+                    HeightRequest="56"
+                    CornerRadius="28"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    TextColor="White"
+                    BackgroundColor="#FF125A"/>
+
+                <!-- 🔵 BACK TO LOGIN BUTTON -->
+                <dx:SimpleButton
+                    Text="Back to Login"
+                    HeightRequest="56"
+                    CornerRadius="28"
+                    FontSize="15"
+                    FontAttributes="Bold"
+                    BackgroundColor="{AppThemeBinding Light=#F3F4F6, Dark=#252535}"
+                    TextColor="{AppThemeBinding Light=#0D19BE, Dark=#818CF8}"
+                    BorderColor="{AppThemeBinding Light=#E5E7EB, Dark=#2D2D42}"
+                    BorderThickness="1"
+                    Clicked="OnBackToLoginClicked"/>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

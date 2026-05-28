@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+       x:Class="AccredX.Views.Dashboard"
+       xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:dxco="clr-namespace:DevExpress.Maui.Controls;assembly=DevExpress.Maui.Controls"
+       xmlns:views="clr-namespace:AccredX.Views"
+       BackgroundColor="{AppThemeBinding Light=#F5F6FA, Dark=#0F0F1B}"
+       Title="Dashboard">
+
+       <ScrollView>
+              <VerticalStackLayout
+                     Padding="16"
+                     Spacing="16">
+
+
+                     <!-- ===================== -->
+                     <!-- ACCREDITATION OVERVIEW -->
+                     <!-- ===================== -->
+                     <Frame
+                            CornerRadius="20"
+                            Padding="16"
+                            HasShadow="False"
+                            BackgroundColor="{AppThemeBinding Light=White, Dark=#1C1C2E}"
+                            BorderColor="{AppThemeBinding Light=#E5E7EB, Dark=#2D2D42}">
+
+                            <VerticalStackLayout Spacing="8">
+
+                                   <Label
+                                          Text="Accreditation Overview"
+                                          FontSize="16"
+                                          FontAttributes="Bold"
+                                          TextColor="{AppThemeBinding Light=#111827, Dark=#F9FAFB}"/>
+
+                                   <Label
+                                          Text="Distribution of members, partners, and accreditations"
+                                          FontSize="13"
+                                          TextColor="{AppThemeBinding Light=#6B7280, Dark=#9CA3AF}"/>
+
+                                   <views:ChannelsDonutView
+                                          HeightRequest="220"
+                                          HorizontalOptions="Fill"/>
+
+                            </VerticalStackLayout>
+                     </Frame>
+
+                     <!-- ===================== -->
+                     <!-- KPI CARDS -->
+                     <!-- ===================== -->
+                     <Grid
+                            ColumnDefinitions="*,*"
+                            ColumnSpacing="12">
+
+                            <!-- Pass Requests -->
+                            <Frame
+                                   CornerRadius="18"
+                                   Padding="14"
+                                   HasShadow="False"
+                                   BackgroundColor="{AppThemeBinding Light=White, Dark=#1C1C2E}"
+                                   BorderColor="{AppThemeBinding Light=#E5E7EB, Dark=#2D2D42}">
+
+                                   <Grid RowDefinitions="Auto,*">
+
+                                          <Label
+                                                 Text="Pass Requests"
+                                                 FontAttributes="Bold"
+                                                 FontSize="14"
+                                                 TextColor="{AppThemeBinding Light=#111827, Dark=#F9FAFB}"/>
+
+                                          <Label
+                                                 Grid.Row="1"
+                                                 Text="120"
+                                                 FontSize="28"
+                                                 FontAttributes="Bold"
+                                                 TextColor="{AppThemeBinding Light=#0D19BE, Dark=#818CF8}"
+                                                 VerticalOptions="End"/>
+                                   </Grid>
+                            </Frame>
+
+                            <!-- Pass Approvals -->
+                            <Frame
+                                   Grid.Column="1"
+                                   CornerRadius="18"
+                                   Padding="14"
+                                   HasShadow="False"
+                                   BackgroundColor="{AppThemeBinding Light=White, Dark=#1C1C2E}"
+                                   BorderColor="{AppThemeBinding Light=#E5E7EB, Dark=#2D2D42}">
+
+                                   <Grid RowDefinitions="Auto,*">
+
+                                          <Label
+                                                 Text="Pass Approvals"
+                                                 FontAttributes="Bold"
+                                                 FontSize="14"
+                                                 TextColor="{AppThemeBinding Light=#111827, Dark=#F9FAFB}"/>
+
+                                          <Label
+                                                 Grid.Row="1"
+                                                 Text="78"
+                                                 FontSize="28"
+                                                 FontAttributes="Bold"
+                                                 TextColor="{AppThemeBinding Light=#0D19BE, Dark=#818CF8}"
+                                                 VerticalOptions="End"/>
+                                   </Grid>
+                            </Frame>
+
+                     </Grid>
+
+                     <!-- ===================== -->
+                     <!-- APPROVAL TREND -->
+                     <!-- ===================== -->
+                     <Frame
+                            CornerRadius="20"
+                            Padding="16"
+                            HasShadow="False"
+                            BackgroundColor="{AppThemeBinding Light=White, Dark=#1C1C2E}"
+                            BorderColor="{AppThemeBinding Light=#E5E7EB, Dark=#2D2D42}">
+
+                            <VerticalStackLayout Spacing="8">
+
+                                   <Label
+                                          Text="Approval Trend"
+                                          FontSize="16"
+                                          FontAttributes="Bold"
+                                          TextColor="{AppThemeBinding Light=#111827, Dark=#F9FAFB}"/>
+
+                                   <Label
+                                          Text="Monthly accreditation approvals"
+                                          FontSize="13"
+                                          TextColor="{AppThemeBinding Light=#6B7280, Dark=#9CA3AF}"/>
+
+                                   <views:PageviewsAreaChartView
+                                          HeightRequest="220"
+                                          Opacity="0.95"
+                                          InputTransparent="True"/>
+                            </VerticalStackLayout>
+                     </Frame>
+
+              </VerticalStackLayout>
+       </ScrollView>
+
+</ContentPage>

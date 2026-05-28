@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    x:Class="AccredX.Views.LoginPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:dx="http://schemas.devexpress.com/maui"
+    xmlns:ios="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific;assembly=Microsoft.Maui.Controls"
+    BackgroundColor="{AppThemeBinding Light=White, Dark=#0F0F1B}"
+    Shell.NavBarIsVisible="False">
+    <Grid RowDefinitions="250,*">
+
+        <!-- 🌿 HEADER IMAGE -->
+        <Grid>
+            <Image
+                Source="login.png"
+                Aspect="AspectFill"/>
+
+            <!-- Curved white overlay -->
+            <Border
+                BackgroundColor="{AppThemeBinding Light=White, Dark=#0F0F1B}"
+                StrokeThickness="0"
+                VerticalOptions="End"
+                HeightRequest="50">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="40,40,0,0"/>
+                </Border.StrokeShape>
+            </Border>
+
+            <!-- Back button -->
+            <!-- <Border
+                BackgroundColor="{AppThemeBinding Light=White, Dark=#0F0F1B}"
+                WidthRequest="44"
+                HeightRequest="44"
+                Margin="16"
+                HorizontalOptions="Start"
+                VerticalOptions="Start"
+                StrokeThickness="0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="22"/>
+                </Border.StrokeShape>
+                <Image Source="house.jpg"/>
+            </Border> -->
+        </Grid>
+
+        <!-- 🌱 CONTENT -->
+        <!-- <ScrollView Grid.Row="1"> -->
+        <VerticalStackLayout Padding="24"
+                             Spacing="20"
+                             Grid.Row="1">
+
+            <!-- Title -->
+            <Label
+                Text="Welcome Back"
+                FontSize="28"
+                FontAttributes="Bold"
+                HorizontalTextAlignment="Center"
+                TextColor="{AppThemeBinding Light=#0D19BE, Dark=#818CF8}"/>
+
+            <Label
+                Text="Login to your account"
+                FontSize="15"
+                HorizontalTextAlignment="Center"
+                TextColor="#9E9E9E"/>
+
+            <!-- Username -->
+            <Border
+                BackgroundColor="{AppThemeBinding Light=#FFE7EAEF, Dark=#252535}"
+                HeightRequest="56"
+                StrokeThickness="0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="28"/>
+                </Border.StrokeShape>
+                <HorizontalStackLayout Padding="16"
+                                       Spacing="12">
+                    <Image Source="user"
+                           WidthRequest="20"/>
+                    <dx:TextEdit
+                        Text="{Binding Username, Mode=TwoWay}"
+                        PlaceholderText="Username"
+                        FocusedBorderThickness="0"
+                        TextFontSize="15"
+                        BorderThickness="0"
+                        BackgroundColor="Transparent"
+                        VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+            </Border>
+
+            <!-- Password -->
+            <Border
+                BackgroundColor="{AppThemeBinding Light=#FFE7EAEF, Dark=#252535}"
+                HeightRequest="56"
+                StrokeThickness="0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="28"/>
+                </Border.StrokeShape>
+                <HorizontalStackLayout Padding="16"
+                                       Spacing="12">
+                    <Image Source="lock"
+                           WidthRequest="20"/>
+                    <dx:PasswordEdit
+                        Text="{Binding Password, Mode=TwoWay}"
+                        PlaceholderText="Password"
+                        FocusedBorderThickness="0"
+                        TextFontSize="15"
+                        BorderThickness="0"
+                        AutofillContentType="Password"
+                        PasswordIconVisibility="Auto"
+                        VerticalOptions="Center"
+                        BackgroundColor="Transparent"/>
+                </HorizontalStackLayout>
+            </Border>
+
+            <!-- Remember / Forgot -->
+            <Grid ColumnDefinitions="Auto,*">
+                <!-- <HorizontalStackLayout
+                    Spacing="4">
+
+                    <dx:CheckEdit
+                        CheckBoxColor="#0d19be"/>
+
+                    <Label
+                        Text="Remember Me"
+                        FontSize="15"
+                        TextColor="#9E9E9E"/>
+                </HorizontalStackLayout> -->
+
+
+                <Label
+                    Grid.Column="1"
+                    Text="Forgot Password?"
+                    FontSize="15"
+                    TextColor="{AppThemeBinding Light=#0D19BE, Dark=#818CF8}"
+                    HorizontalTextAlignment="End">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer
+                            Command="{Binding NavigateToResetPasswordCommand}"/>
+                    </Label.GestureRecognizers>
+
+                </Label>
+            </Grid>
+
+            <!-- Error message -->
+            <Label
+                Text="{Binding ErrorMessage}"
+                TextColor="#EF4444"
+                FontSize="14"
+                HorizontalTextAlignment="Center"
+                IsVisible="{Binding HasError}"/>
+
+            <!-- Login Button + loading overlay -->
+            <Grid HeightRequest="56">
+                <Button
+                    Text="Login"
+                    HeightRequest="56"
+                    CornerRadius="28"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    TextColor="White"
+                    BackgroundColor="#ff125a"
+                    Command="{Binding LoginCommand}"
+                    IsEnabled="{Binding IsNotLoading}"/>
+                <ActivityIndicator
+                    IsRunning="{Binding IsLoading}"
+                    IsVisible="{Binding IsLoading}"
+                    Color="White"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"/>
+            </Grid>
+
+            <!-- Biometric login — shown only when enabled in Settings and device supports it -->
+            <Button
+                Text="{Binding BiometricLabel}"
+                HeightRequest="52"
+                CornerRadius="26"
+                FontSize="15"
+                FontAttributes="Bold"
+                BorderWidth="1.5"
+                BorderColor="{AppThemeBinding Light=#0D19BE, Dark=#818CF8}"
+                TextColor="{AppThemeBinding Light=#0D19BE, Dark=#818CF8}"
+                BackgroundColor="Transparent"
+                Command="{Binding BiometricLoginCommand}"
+                IsVisible="{Binding ShowBiometric}"
+                IsEnabled="{Binding IsNotLoading}"/>
+
+            <!-- Footer -->
+            <HorizontalStackLayout HorizontalOptions="Center">
+
+                <Label
+                    Text="Don’t have an account?"
+                    FontSize="15"
+                    TextColor="#9E9E9E"/>
+
+                <Label
+                    Text=" Sign up"
+                    FontSize="15"
+                    FontAttributes="Bold"
+                    TextColor="{AppThemeBinding Light=#0D19BE, Dark=#818CF8}">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer
+                            Command="{Binding NavigateToSignupCommand}"/>
+                    </Label.GestureRecognizers>
+
+                </Label>
+            </HorizontalStackLayout>
+
+
+
+            <!-- Divider -->
+            <BoxView
+                HeightRequest="1"
+                Margin="0,20,0,10"
+                Color="#EEEEEE"/>
+
+            <!-- App Info -->
+            <VerticalStackLayout
+                Spacing="6"
+                HorizontalOptions="Center">
+
+                <Label
+                    Text="AccredX App"
+                    FontSize="13"
+                    FontAttributes="Bold"
+                    TextColor="#9E9E9E"
+                    HorizontalTextAlignment="Center"/>
+
+                <Label
+                    Text="Version 1.0.0 (Build 2026.01)"
+                    FontSize="12"
+                    TextColor="#B0B0B0"
+                    HorizontalTextAlignment="Center"/>
+
+                <!-- Optional legal -->
+                <HorizontalStackLayout
+                    Spacing="8"
+                    HorizontalOptions="Center">
+
+                    <Label
+                        Text="Terms"
+                        FontSize="12"
+                        TextColor="{AppThemeBinding Light=#0D19BE, Dark=#818CF8}"/>
+
+                    <Label
+                        Text="•"
+                        FontSize="12"
+                        TextColor="#B0B0B0"/>
+
+                    <Label
+                        Text="Privacy"
+                        FontSize="12"
+                        TextColor="{AppThemeBinding Light=#0D19BE, Dark=#818CF8}"/>
+                </HorizontalStackLayout>
+
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+        <!-- </ScrollView> -->
+
+    </Grid>
+</ContentPage>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="AccredX.Views.ItemEditing2Page"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:dx="http://schemas.devexpress.com/maui"
+    xmlns:ios="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific;assembly=Microsoft.Maui.Controls"
+    ios:Page.UseSafeArea="True"
+    HideSoftInputOnTapped="True"
+    Title="Edit Profile">
+
+    <ContentPage.Resources>
+        <Style x:Key="HeaderText" TargetType="Label">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontFamily" Value="Roboto Medium" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="TextColor" Value="{dx:ThemeColor Key=OnSurface}" />
+        </Style>
+    </ContentPage.Resources>
+
+    <dx:DXScrollView>
+        <dx:DXStackLayout Margin="16,0" ItemSpacing="16">
+            <Label
+                Style="{StaticResource HeaderText}"
+                Text="Name"
+                Margin="0,16,0,0" />
+            <dx:TextEdit PlaceholderText="First Name" />
+            <dx:TextEdit PlaceholderText="Last Name" />
+            
+            <Label
+                Style="{StaticResource HeaderText}"
+                Text="Contact"
+                Margin="0,16,0,0" />
+            <dx:TextEdit
+                PlaceholderText="Phone"
+                Mask="(000) 000 0000"
+                Keyboard="Telephone" />
+            <dx:TextEdit PlaceholderText="Email" Keyboard="Email" />
+            <dx:ComboBoxEdit LabelText="Company" />
+            <dx:TextEdit PlaceholderText="City" />
+
+            <dx:DXButton
+                Content="Save"
+                ButtonType="Accent"
+                Margin="0,8" />
+        </dx:DXStackLayout>
+    </dx:DXScrollView>
+</ContentPage>

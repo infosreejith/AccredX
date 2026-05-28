@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:dx="clr-namespace:DevExpress.Maui.Editors;assembly=DevExpress.Maui.Editors"
+             x:Class="AccredX.Views.PassEntry"
+             Title="Apply Pass"
+             BackgroundColor="{AppThemeBinding Light=#F5F6FA, Dark=#0F0F1B}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+
+            <!-- ── PERSONAL INFORMATION ──────────────────── -->
+            <Frame CornerRadius="16" Padding="16" HasShadow="False" Margin="0,0,0,4"
+                   BackgroundColor="{AppThemeBinding Light=White, Dark=#1C1C2E}"
+                   BorderColor="{AppThemeBinding Light=#E5E7EB, Dark=#2D2D42}">
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Personal Information" FontSize="17" FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light=#111827, Dark=#F9FAFB}"/>
+
+                    <Grid ColumnDefinitions="*" RowSpacing="14"
+                          RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+
+                        <dx:ComboBoxEdit
+                            LabelText="Organisation *"
+                            ItemsSource="{Binding Organisations}"
+                            EditValue="{Binding Organisation, Mode=TwoWay}"
+                
+                            LabelColor="{AppThemeBinding Light=#616161, Dark=#9CA3AF}"
+                            BackgroundColor="{AppThemeBinding Light=#F3F4F6, Dark=#252535}"
+                            BorderThickness="0" FocusedBorderThickness="0"
+                            CornerRadius="12" TextFontSize="15"/>
+
+                        <dx:ComboBoxEdit Grid.Row="1"
+                            LabelText="Category *"
+                            ItemsSource="{Binding Categories}"
+                            EditValue="{Binding Category, Mode=TwoWay}"
+                            LabelColor="{AppThemeBinding Light=#616161, Dark=#9CA3AF}"
+                            BackgroundColor="{AppThemeBinding Light=#F3F4F6, Dark=#252535}"
+                            BorderThickness="0" FocusedBorderThickness="0"
+                            CornerRadius="12" TextFontSize="15"/>
+
+                        <dx:TextEdit Grid.Row="2"
+                            LabelText="First Name *"
+                            Text="{Binding FirstName, Mode=TwoWay}"
+                            LabelColor="{AppThemeBinding Light=#616161, Dark=#9CA3AF}"
+                            BackgroundColor="{AppThemeBinding Light=#F3F4F6, Dark=#252535}"
+                            BorderThickness="0" FocusedBorderThickness="0"
+                            CornerRadius="12" TextFontSize="15"/>
+
+                        <dx:TextEdit Grid.Row="3"
+                            LabelText="Last Name *"
+                            Text="{Binding LastName, Mode=TwoWay}"
+                            LabelColor="{AppThemeBinding Light=#616161, Dark=#9CA3AF}"
+                            BackgroundColor="{AppThemeBinding Light=#F3F4F6, Dark=#252535}"
+                            BorderThickness="0" FocusedBorderThickness="0"
+                            CornerRadius="12" TextFontSize="15"/>
+
+                        <dx:ComboBoxEdit Grid.Row="4"
+                            LabelText="Profession *"
+                            ItemsSource="{Binding Professions}"
+                            EditValue="{Binding Profession, Mode=TwoWay}"
+                
+                            LabelColor="{AppThemeBinding Light=#616161, Dark=#9CA3AF}"
+                            BackgroundColor="{AppThemeBinding Light=#F3F4F6, Dark=#252535}"
+                            BorderThickness="0" FocusedBorderThickness="0"
+                            CornerRadius="12" TextFontSize="15"/>
+
+                        <dx:TextEdit Grid.Row="5"
+                            LabelText="Popular Name"
+                            Text="{Binding PopularName, Mode=TwoWay}"
+                            LabelColor="{AppThemeBinding Light=#616161, Dark=#9CA3AF}"
+                            BackgroundColor="{AppThemeBinding Light=#F3F4F6, Dark=#252535}"
+                            BorderThickness="0" FocusedBorderThickness="0"
+                            CornerRadius="12" TextFontSize="15"/>
+
+                        <dx:TextEdit Grid.Row="6"
+                            LabelText="Phone No"
+                            Text="{Binding PhoneNo, Mode=TwoWay}"
+                            Keyboard="Telephone"
+                            LabelColor="{AppThemeBinding Light=#616161, Dark=#9CA3AF}"
+                            BackgroundColor="{AppThemeBinding Light=#F3F4F6, Dark=#252535}"
+                            BorderThickness="0" FocusedBorderThickness="0"
+                            CornerRadius="12" TextFontSize="15"/>
+
+                        <dx:TextEdit Grid.Row="7"
+                            LabelText="Email"
+                            Text="{Binding Email, Mode=TwoWay}"
+                            Keyboard="Email"
+                            LabelColor="{AppThemeBinding Light=#616161, Dark=#9CA3AF}"
+                            BackgroundColor="{AppThemeBinding Light=#F3F4F6, Dark=#252535}"
+                            BorderThickness="0" FocusedBorderThickness="0"
+                            CornerRadius="12" TextFontSize="15"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- ── IDENTIFICATION ────────────────────────── -->
+            <Frame CornerRadius="16" Padding="16" HasShadow="False" Margin="0,0,0,4"
+                   BackgroundColor="{AppThemeBinding Light=White, Dark=#1C1C2E}"
+                   BorderColor="{AppThemeBinding Light=#E5E7EB, Dark=#2D2D42}">
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Identification" FontSize="17" FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light=#111827, Dark=#F9FAFB}"/>
+
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto"
+                          ColumnSpacing="12" RowSpacing="14">
+
+                        <dx:TextEdit
+                            LabelText="Passport No"
+                            Text="{Binding PassportNo, Mode=TwoWay}"
+                            LabelColor="{AppThemeBinding Light=#616161, Dark=#9CA3AF}"
+                            BackgroundColor="{AppThemeBinding Light=#F3F4F6, Dark=#252535}"
+                            BorderThickness="0" FocusedBorderThickness="0"
+                            CornerRadius="12" TextFontSize="15"/>
+
+                        <dx:DateEdit Grid.Column="1"
+                            LabelText="Date of Birth"
+                            Date="{Binding DateOfBirth, Mode=TwoWay}"
+                            LabelColor="{AppThemeBinding Light=#616161, Dark=#9CA3AF}"
+                            BackgroundColor="{AppThemeBinding Light=#F3F4F6, Dark=#252535}"
+                            BorderThickness="0" CornerRadius="12"/>
+
+                        <dx:TextEdit Grid.Row="1"
+                            LabelText="Emirates ID"
+                            Text="{Binding EmiratesId, Mode=TwoWay}"
+                            LabelColor="{AppThemeBinding Light=#616161, Dark=#9CA3AF}"
+                            BackgroundColor="{AppThemeBinding Light=#F3F4F6, Dark=#252535}"
+                            BorderThickness="0" FocusedBorderThickness="0"
+                            CornerRadius="12" TextFontSize="15"/>
+
+                        <dx:ComboBoxEdit Grid.Row="1" Grid.Column="1"
+                            LabelText="Nationality *"
+                            ItemsSource="{Binding Nationalities}"
+                            EditValue="{Binding Nationality, Mode=TwoWay}"
+                
+                            LabelColor="{AppThemeBinding Light=#616161, Dark=#9CA3AF}"
+                            BackgroundColor="{AppThemeBinding Light=#F3F4F6, Dark=#252535}"
+                            BorderThickness="0" FocusedBorderThickness="0"
+                            CornerRadius="12" TextFontSize="15"/>
+
+                        <dx:TextEdit Grid.Row="2"
+                            LabelText="Name (Arabic)"
+                            Text="{Binding NameArabic, Mode=TwoWay}"
+                            LabelColor="{AppThemeBinding Light=#616161, Dark=#9CA3AF}"
+                            BackgroundColor="{AppThemeBinding Light=#F3F4F6, Dark=#252535}"
+                            BorderThickness="0" FocusedBorderThickness="0"
+                            CornerRadius="12" TextFontSize="15"/>
+
+                        <dx:TextEdit Grid.Row="2" Grid.Column="1"
+                            LabelText="UAEP ID"
+                            Text="{Binding UaepId, Mode=TwoWay}"
+                            LabelColor="{AppThemeBinding Light=#616161, Dark=#9CA3AF}"
+                            BackgroundColor="{AppThemeBinding Light=#F3F4F6, Dark=#252535}"
+                            BorderThickness="0" FocusedBorderThickness="0"
+                            CornerRadius="12" TextFontSize="15"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- ── ACCESS ZONES ──────────────────────────── -->
+            <Frame CornerRadius="16" Padding="16" HasShadow="False" Margin="0,0,0,4"
+                   BackgroundColor="{AppThemeBinding Light=White, Dark=#1C1C2E}"
+                   BorderColor="{AppThemeBinding Light=#E5E7EB, Dark=#2D2D42}">
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Access Zones" FontSize="17" FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light=#111827, Dark=#F9FAFB}"/>
+
+                    <Grid ColumnDefinitions="*,*,*,*" RowDefinitions="Auto,Auto,Auto" RowSpacing="8">
+                        <dx:CheckEdit Grid.Column="0" Grid.Row="0" Label="1"  IsChecked="{Binding Zone1,    Mode=TwoWay}"/>
+                        <dx:CheckEdit Grid.Column="1" Grid.Row="0" Label="2"  IsChecked="{Binding Zone2,    Mode=TwoWay}"/>
+                        <dx:CheckEdit Grid.Column="2" Grid.Row="0" Label="3"  IsChecked="{Binding Zone3,    Mode=TwoWay}"/>
+                        <dx:CheckEdit Grid.Column="3" Grid.Row="0" Label="4"  IsChecked="{Binding Zone4,    Mode=TwoWay}"/>
+                        <dx:CheckEdit Grid.Column="0" Grid.Row="1" Label="5"  IsChecked="{Binding Zone5,    Mode=TwoWay}"/>
+                        <dx:CheckEdit Grid.Column="1" Grid.Row="1" Label="6"  IsChecked="{Binding Zone6,    Mode=TwoWay}"/>
+                        <dx:CheckEdit Grid.Column="2" Grid.Row="1" Label="7"  IsChecked="{Binding Zone7,    Mode=TwoWay}"/>
+                        <dx:CheckEdit Grid.Column="3" Grid.Row="1" Label="8"  IsChecked="{Binding Zone8,    Mode=TwoWay}"/>
+                        <dx:CheckEdit Grid.Column="0" Grid.Row="2" Label="9"  IsChecked="{Binding Zone9,    Mode=TwoWay}"/>
+                        <dx:CheckEdit Grid.Column="1" Grid.Row="2" Label="*"  IsChecked="{Binding ZoneStar, Mode=TwoWay}"/>
+                        <dx:CheckEdit Grid.Column="2" Grid.Row="2" Label="Bibs" IsChecked="{Binding ZoneBibs, Mode=TwoWay}"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- ── REMARKS ───────────────────────────────── -->
+            <Frame CornerRadius="16" Padding="16" HasShadow="False" Margin="0,0,0,4"
+                   BackgroundColor="{AppThemeBinding Light=White, Dark=#1C1C2E}"
+                   BorderColor="{AppThemeBinding Light=#E5E7EB, Dark=#2D2D42}">
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Remarks" FontSize="17" FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light=#111827, Dark=#F9FAFB}"/>
+
+                    <dx:TextEdit HeightRequest="100"
+                                 TextVerticalAlignment="Start"
+                                 LabelText="Additional Notes"
+                                 Text="{Binding Remarks, Mode=TwoWay}"
+                                 LabelColor="{AppThemeBinding Light=#616161, Dark=#9CA3AF}"
+                                 BackgroundColor="{AppThemeBinding Light=#F3F4F6, Dark=#252535}"
+                                 BorderThickness="0" FocusedBorderThickness="0"
+                                 CornerRadius="12" TextFontSize="15"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- ── ATTACHMENTS ───────────────────────────── -->
+            <Frame CornerRadius="16" Padding="16" HasShadow="False" Margin="0,0,0,4"
+                   BackgroundColor="{AppThemeBinding Light=White, Dark=#1C1C2E}"
+                   BorderColor="{AppThemeBinding Light=#E5E7EB, Dark=#2D2D42}">
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Attachments" FontSize="17" FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light=#111827, Dark=#F9FAFB}"/>
+
+                    <!-- Attachment type picker -->
+                    <dx:ComboBoxEdit
+                        LabelText="Attachment Type"
+                        ItemsSource="{Binding AttachmentTypes}"
+                        EditValue="{Binding AttachmentType, Mode=TwoWay}"
+                        LabelColor="{AppThemeBinding Light=#616161, Dark=#9CA3AF}"
+                        BackgroundColor="{AppThemeBinding Light=#F3F4F6, Dark=#252535}"
+                        BorderThickness="0" FocusedBorderThickness="0"
+                        CornerRadius="12" TextFontSize="15"/>
+
+                    <!-- Selected file name (read-only) -->
+                    <dx:TextEdit
+                        LabelText="Selected File"
+                        IsReadOnly="True"
+                        Text="{Binding SelectedFileName}"
+                        LabelColor="{AppThemeBinding Light=#616161, Dark=#9CA3AF}"
+                        BackgroundColor="{AppThemeBinding Light=#F3F4F6, Dark=#252535}"
+                        BorderThickness="0" FocusedBorderThickness="0"
+                        CornerRadius="12" TextFontSize="15"/>
+
+                    <Button Text="ADD ATTACHMENT"
+                            HeightRequest="48"
+                            CornerRadius="12"
+                            FontAttributes="Bold"
+                            FontSize="14"
+                            BorderWidth="1.5"
+                            BorderColor="{AppThemeBinding Light=#0D19BE, Dark=#818CF8}"
+                            TextColor="{AppThemeBinding Light=#0D19BE, Dark=#818CF8}"
+                            BackgroundColor="Transparent"
+                            Command="{Binding AddAttachmentCommand}"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- ── STATUS MESSAGE ────────────────────────── -->
+            <Label Text="{Binding StatusMessage}"
+                   FontSize="14"
+                   HorizontalTextAlignment="Center"
+                   TextColor="#16A34A"
+                   IsVisible="{Binding IsSuccess}"/>
+            <Label Text="{Binding StatusMessage}"
+                   FontSize="14"
+                   HorizontalTextAlignment="Center"
+                   TextColor="#EF4444"
+                   IsVisible="{Binding IsError}"/>
+
+            <!-- ── ACTION BUTTONS ────────────────────────── -->
+            <Grid ColumnDefinitions="*" RowDefinitions="Auto,Auto" RowSpacing="12">
+
+                <Button Text="Save as Draft"
+                        HeightRequest="56"
+                        CornerRadius="28"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        TextColor="White"
+                        BackgroundColor="{AppThemeBinding Light=#0D19BE, Dark=#4F46E5}"
+                        Command="{Binding SaveDraftCommand}"
+                        IsEnabled="{Binding IsNotLoading}"/>
+
+                <Button Grid.Row="1"
+                        Text="Submit for Approval"
+                        HeightRequest="56"
+                        CornerRadius="28"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        TextColor="White"
+                        BackgroundColor="#FF125A"
+                        Command="{Binding SubmitCommand}"
+                        IsEnabled="{Binding IsNotLoading}"/>
+            </Grid>
+
+            <!-- Loading indicator -->
+            <ActivityIndicator
+                IsRunning="{Binding IsLoading}"
+                IsVisible="{Binding IsLoading}"
+                Color="{AppThemeBinding Light=#0D19BE, Dark=#818CF8}"
+                HorizontalOptions="Center"/>
+
+            <BoxView HeightRequest="12" Color="Transparent"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

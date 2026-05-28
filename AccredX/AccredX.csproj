@@ -1,0 +1,85 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0-android;net10.0-ios</TargetFrameworks>
+    <OutputType>Exe</OutputType>
+    <UseMaui>true</UseMaui>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <SingleProject>true</SingleProject>
+    <Nullable>enable</Nullable>
+    <RootNamespace>AccredX</RootNamespace>
+
+    <!-- Display name -->
+    <ApplicationTitle>AccredX</ApplicationTitle>
+
+    <!-- App Identifier -->
+    <ApplicationId>com.accredx.app</ApplicationId>
+    <ApplicationIdGuid>414B95A3-6B09-48E6-9E8B-26C52C3E37F4</ApplicationIdGuid>
+    <!-- Versions -->
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+  <HotReloadEnabled>true</HotReloadEnabled>
+    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">14.2</SupportedOSPlatformVersion>
+    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">21.0</SupportedOSPlatformVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- App Icon -->
+    <MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#0d19be" />
+
+    <!-- Splash Screen -->
+    <MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#0d19be" BaseSize="128,128" />
+
+    <!-- Images -->
+    <MauiImage Include="Resources\Images\*" />
+
+    <!-- Custom Fonts -->
+    <MauiFont Include="Resources\Fonts\*" />
+
+    <!-- Raw Assets (also remove the "Resources\Raw" prefix) -->
+    <MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.10" />
+    <PackageReference Include="DevExpress.Data" Version="25.2.*" />
+    <PackageReference Include="DevExpress.Maui.Controls" Version="25.2.*" />
+    <PackageReference Include="DevExpress.Maui.CollectionView" Version="25.2.*" />
+    <PackageReference Include="DevExpress.Maui.Editors" Version="25.2.*" />
+    <PackageReference Include="DevExpress.Maui.DataGrid" Version="25.2.*" />
+    <PackageReference Include="DevExpress.Maui.TreeView" Version="25.2.*" />
+    <PackageReference Include="DevExpress.Maui.Scheduler" Version="25.2.*" />
+    <PackageReference Include="DevExpress.Maui.Gauges" Version="25.2.*" />
+    <PackageReference Include="DevExpress.Maui.Charts" Version="25.2.*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Maui" Version="9.1.1" />
+    <ProjectReference Include="../AccredX.Infrastructure/AccredX.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Models/" />
+  </ItemGroup>
+
+  <!--
+    iOS Codesign Fix — DevExpress NuGet packages embed iOS .framework binaries
+    that carry macOS extended attributes (com.apple.FinderInfo, etc.).
+    macOS Finder re-adds these attributes to the app-bundle directory each time
+    files inside it are modified (e.g. during framework signing).
+
+    Solution: replace the stock codesign tool with a thin wrapper script that
+    calls  xattr -cr  on every path argument immediately before signing, then
+    delegates to the real /usr/bin/codesign.  This eliminates the race condition
+    between our pre-build strip and Finder re-decorating the bundle mid-signing.
+  -->
+  <PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">
+    <CodesignExe>codesign-wrapper.sh</CodesignExe>
+    <CodesignPath>$(MSBuildProjectDirectory)</CodesignPath>
+  </PropertyGroup>
+
+  <!-- Ensure the wrapper is executable before _CodesignAppBundle runs -->
+  <Target Name="MakeCodesignWrapperExecutable" BeforeTargets="_CodesignAppBundle" Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">
+    <Exec Command="chmod +x &quot;$(MSBuildProjectDirectory)/codesign-wrapper.sh&quot;" IgnoreExitCode="true" />
+  </Target>
+
+</Project>
